@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ชัยโรจน์ ยูสคาร์ รถมือสอง</title>
-<meta name="description" content="ชัยโรจน์ ยูสคาร์ รถมือสอง เลือกแบบรถ สี และงบ แล้วส่งข้อความหาร้านได้ทันที พร้อมเครื่องคำนวณค่างวดและจุดที่ควรเช็กก่อนซื้อ">
-<meta property="og:title" content="ชัยโรจน์ ยูสคาร์ รถมือสอง">
-<meta property="og:description" content="เลือกแบบรถ สี และงบ แล้วส่งข้อความหาร้านได้ทันที">
+<title>ชัยโรจน์ ยูสคาร์ รถมือสองสงขลา</title>
+<meta name="description" content="ชัยโรจน์ ยูสคาร์ รับซื้อ ขาย แลกเปลี่ยนรถยนต์มือสอง ต.เกาะแต้ว อ.เมือง จ.สงขลา โทร 062-243-8965">
+<meta property="og:title" content="ชัยโรจน์ ยูสคาร์ รถมือสองสงขลา">
+<meta property="og:description" content="รับซื้อ ขาย แลกเปลี่ยนรถยนต์มือสอง ต.เกาะแต้ว อ.เมือง จ.สงขลา โทร 062-243-8965">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://salincalyna.github.io/chairoj-usecar/">
 <meta property="og:image" content="https://salincalyna.github.io/chairoj-usecar/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#121212">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anuphan-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -30,20 +30,28 @@
       <a href="#docs">เอกสาร</a>
       <a href="#way" id="nav-way" hidden>ทางมาร้าน</a>
       <a href="#contact">ติดต่อร้าน</a>
+      <a class="tel" data-phone hidden></a>
     </nav>
   </div>
 </header>
 
+<main id="carview" class="wrap" hidden></main>
+
+<main id="home">
 <div class="hero" id="main">
-  <img id="cover" src="cover.jpg" width="1706" height="820" alt="Toyota Yaris สีขาว จอดริมทะเล" fetchpriority="high">
-  <div class="wrap say">
-    <h1>รถมือสองจากชัยโรจน์ ยูสคาร์</h1>
-    <p>ดูรูปจริง ราคา และเลขไมล์ก่อนตัดสินใจ</p>
+  <img src="shop.jpg" width="954" height="634" alt="เจ้าของร้านยืนหน้าเต็นท์รถชัยโรจน์ ยูสคาร์ หลังคาสีเหลืองดำ มีรถจอดเรียงอยู่ด้านหลัง" fetchpriority="high">
+  <div class="say">
+    <h1>ชัยโรจน์ ยูสคาร์</h1>
+    <p>รับซื้อ ขาย แลกเปลี่ยนรถยนต์มือสอง<br>ต.เกาะแต้ว อ.เมือง จ.สงขลา</p>
+    <div class="acts">
+      <a class="btn yellow" href="#cars">เลือกดูรถ</a>
+      <a class="btn" data-phone hidden></a>
+    </div>
+    <a class="reviews" id="reviews" href="https://www.facebook.com/ChairojUseCar/reviews" target="_blank" rel="noopener" hidden></a>
   </div>
 </div>
-<div class="feature"><div class="wrap" id="feature"></div></div>
+<ul class="services" id="services" aria-label="บริการของร้าน"></ul>
 
-<main>
 <section class="promo" id="promo" hidden>
   <div class="wrap">
     <a id="promo-poster" target="_blank" rel="noopener"><img id="promo-photo" width="1122" height="570" loading="lazy" alt="ดูโปสเตอร์โปรโมชั่นเต็ม"></a>
@@ -70,14 +78,12 @@
 
 <section class="ask" id="ask">
   <div class="wrap">
-    <figure>
-      <img src="owner.webp" width="584" height="944" loading="lazy" alt="เจ้าของร้านชัยโรจน์ ยูสคาร์ ใส่สูทสีกรมท่า">
-      <figcaption>เจ้าของร้าน</figcaption>
-    </figure>
+    <figure><img src="owner.webp" width="584" height="944" loading="lazy" alt="เจ้าของร้านชัยโรจน์ ยูสคาร์ ใส่สูทสีกรมท่า"></figure>
     <div>
       <h2>บอกรถที่คุณกำลังมองหา</h2>
       <p class="lead">เลือกแบบรถ สี และงบ แล้วส่งข้อความหาร้านได้ทันที</p>
-      <form id="pick">
+      
+    <form id="pick">
     <fieldset>
       <legend>แบบรถ</legend>
       <div class="chips" id="types"></div>
