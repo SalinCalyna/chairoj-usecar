@@ -43,6 +43,15 @@ if (top1) {
   $('feature').append(el('p', top1.name, 'name'), facts, el('p', top1.price ? top1.price + ' บาท' : '', 'price'), a);
 } else $('feature').parentElement.remove();
 
+/* โปรโมชั่น */
+if (PROMO.show) {
+  for (const k of ['title', 'detail', 'terms']) $('promo-' + k).textContent = PROMO[k];
+  $('promo-photo').src = PROMO.photo;
+  $('promo-poster').href = PROMO.poster;
+  $('promo-ask').href = 'https://m.me/ChairojUseCar?text=' + encodeURIComponent(`สวัสดี ขอสอบถามโปรโมชั่น${PROMO.title.replace("\n", " ")}`);
+  $('promo').hidden = false;
+}
+
 /* รายการรถจาก shop.js */
 function gallery(c) {
   const box = el('div', '', 'gallery'), main = el('img', '', 'ph'), n = c.photos.length;

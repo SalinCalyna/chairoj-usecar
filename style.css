@@ -36,6 +36,13 @@ h1{font-size:clamp(1.9rem,3.9vw,4.2rem);letter-spacing:-.01em}
 .feature .facts{color:#C9CDD4}
 .feature .price{color:#fff;font-size:1.625rem;margin-left:auto}
 
+.promo{background:var(--maroon);color:#fff}
+.promo .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:center;padding-block:56px}
+.promo h2{white-space:pre-line}
+.promo img{display:block;width:100%;height:auto;border-radius:6px}
+.promo #promo-terms{color:#F0D5D7;margin-block:6px 24px}
+.promo .btn{background:#fff;color:var(--maroon)}.promo .btn:hover{background:#F0D5D7}
+
 .ask{background:var(--pale)}
 .ask .wrap{display:grid;grid-template-columns:minmax(280px,.62fr) 1fr;gap:64px}
 .ask .wrap>div{padding-block:72px}
@@ -153,7 +160,8 @@ footer :focus-visible{outline-color:#fff;box-shadow:none}
   .ask .wrap{grid-template-columns:minmax(0,1fr);gap:0}
   .ask .wrap>div{padding-block:36px 52px}
   figure{min-height:0;height:380px;margin-inline:-20px}figure img{width:300px;top:28px}
-  .loan .wrap,.way .wrap,.cols,.list>li{grid-template-columns:minmax(0,1fr)}
+  .promo .wrap{gap:24px;padding-block:36px}
+  .promo .wrap,.loan .wrap,.way .wrap,.cols,.list>li{grid-template-columns:minmax(0,1fr)}
   .opts{flex-wrap:wrap;gap:20px 32px}
   .send{flex-direction:column;align-items:stretch}.msg{max-width:none}
   .stock,.docs,.loan,.check,.way{padding-block:56px}
