@@ -5,5 +5,10 @@ https://salincalyna.github.io/chairoj-usecar/
 - แก้เบอร์โทร ไลน์ ที่อยู่ และรายการรถ และโปรโมชั่นได้ที่ `shop.js` ไฟล์เดียว
 - แผนที่ใช้ช่อง `location` ของ `shop.js` ใส่พิกัดจะแม่นกว่าใส่ที่อยู่
 - รูปรถให้อัปโหลดไว้ในโฟลเดอร์ `cars/`
-- ฟอนต์ Anuphan ใช้สัญญาอนุญาต SIL Open Font License
+- วิดีโอเพิ่มได้ที่ `VIDEOS` ใน `shop.js`
+- ฟอนต์ Anuphan และ Noto Sans Arabic ใช้สัญญาอนุญาต SIL Open Font License
 - รถแต่ละคันมีลิงก์ของตัวเอง เช่น `#car-yaris-2015` ส่งให้ลูกค้าได้
+
+## ภาษา
+
+เว็บมี 5 ภาษา คำแปลอยู่ใน `lang.js` ลิงก์ตรงของแต่ละภาษาใช้ `?lang=ms` `?lang=en` `?lang=zh-Hans` `?lang=ms-Arab` ข้อความใหม่ที่ยังไม่มีคำแปลจะแสดงเป็นภาษาไทย

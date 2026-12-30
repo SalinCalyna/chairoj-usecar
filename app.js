@@ -1,6 +1,40 @@
 const $ = id => document.getElementById(id);
 const baht = n => Math.round(n).toLocaleString('en-US');
-const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+const el = (tag, text, cls, vars) => { const e = document.createElement(tag); if (text) say(e, text, vars); if (cls) e.className = cls; return e; };
+
+/* ภาษา: ทุกข้อความเขียนเป็นภาษาไทย แล้วแปลจากตาราง WORDS ใน lang.js */
+let lang = 'th';
+const memo = new WeakMap();  // จำข้อความไทยต้นฉบับของแต่ละจุดไว้ เพื่อสลับภาษากลับไปมาได้
+const word = (s, l) => {
+  if (l === 'th') return s;
+  if (s === SHOP.phone) return '\u2066' + s.replace(/^0/, '+66 ').replace(/-/g, ' ') + '\u2069';
+  const row = WORDS[s];
+  return (row && row[LANGS.findIndex(x => x[0] === l) - 1]) || s;
+};
+const t = (s, vars = {}, l = lang) => word(s, l).replace(/\{(\w)\}/g, (m, k) => word(String(vars[k]), l));
+function keep(obj, name, s, vars) {
+  if (!memo.has(obj)) memo.set(obj, {});
+  memo.get(obj)[name] = [s, vars];
+  if (name === 'text') obj.data = t(s, vars); else obj.setAttribute(name, t(s, vars));
+}
+function say(e, s, vars) { const n = document.createTextNode(''); e.replaceChildren(n); keep(n, 'text', String(s), vars); }
+/* ลิงก์ Messenger พร้อมข้อความ ภาษาอื่นจะมีภาษาไทยต่อท้ายให้ร้านอ่าน */
+const both = (s, vars) => lang === 'th' ? t(s, vars) : t(s, vars) + '\n' + t(s, vars, 'th');
+const chats = new Map();
+function chat(a, s, vars) { if (s) chats.set(a, [s, vars]); else chats.delete(a); a.href = 'https://m.me/ChairojUseCar' + (s ? '?text=' + encodeURIComponent(both(s, vars)) : ''); }
+function translate(root) {
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  while (w.nextNode()) {
+    const n = w.currentNode, old = memo.get(n);
+    if (old) keep(n, 'text', ...old.text);
+    else if (/[ก-๙]/.test(n.data) && !n.parentElement.closest('script,#lang')) keep(n, 'text', n.data.trim());
+  }
+  for (const e of root.querySelectorAll('[aria-label],[alt],[title]')) for (const k of ['aria-label', 'alt', 'title']) {
+    const old = memo.get(e);
+    if (old && old[k]) keep(e, k, ...old[k]);
+    else if (/[ก-๙]/.test(e.getAttribute(k) || '')) keep(e, k, e.getAttribute(k));
+  }
+}
 
 /* เลือกแบบรถ */
 const TYPES = ['SUV', 'รถเก๋ง', 'แฮทช์แบ็ก', 'รถเล็ก', 'ครอสโอเวอร์', 'PPV', 'กระบะ 4 ประตู', 'กระบะตอนเดียว', 'MPV', 'รถตู้'];
@@ -8,26 +42,26 @@ const COLORS = { ขาว:'#FFFFFF', ดำ:'#1F2327', เงิน:'#C6CBD0', 
 function radio(name, value, label, checked) {
   const l = el('label'), i = el('input');
   Object.assign(i, { type:'radio', name, value, checked });
-  if (label) i.setAttribute('aria-label', label);
+  if (label) keep(i, 'aria-label', 'สี{x}', { x:label });
   l.append(i);
   return l;
 }
-for (const t of TYPES) {
-  const l = radio('type', t, '', t === 'SUV');
-  l.append(el('span', t));
+for (const x of TYPES) {
+  const l = radio('type', x, '', x === 'SUV');
+  l.append(el('span', x));
   $('types').append(l);
 }
 for (const [name, hex] of Object.entries(COLORS)) {
-  const l = radio('color', name, 'สี' + name, name === 'ขาว');
-  l.title = 'สี' + name;
+  const l = radio('color', name, name, name === 'ขาว');
+  keep(l, 'title', 'สี{x}', { x:name });
   l.style.setProperty('--c', hex);
   $('colors').append(l);
 }
 function pick() {
-  const f = new FormData($('pick')), t = f.get('type'), b = $('budget').value;
-  const text = `สวัสดี สนใจ${/^[A-Z]/.test(t) ? ' ' : ''}${t} สี${f.get('color')}${b ? ` งบไม่เกิน ${b} บาท` : ''} มีคันไหนแนะนำบ้าง`;
-  $('msg').textContent = text;
-  $('send').href = 'https://m.me/ChairojUseCar?text=' + encodeURIComponent(text);
+  const f = new FormData($('pick')), b = $('budget').value, vars = { x:f.get('type'), c:f.get('color'), n:b };
+  const s = b ? 'สวัสดี สนใจ {x} สี{c} งบไม่เกิน {n} บาท มีคันไหนแนะนำบ้าง' : 'สวัสดี สนใจ {x} สี{c} มีคันไหนแนะนำบ้าง';
+  $('msg').textContent = both(s, vars);
+  chat($('send'), s, vars);
 }
 $('pick').addEventListener('change', pick);
 $('pick').addEventListener('submit', e => e.preventDefault());
@@ -37,13 +71,21 @@ pick();
 const tel = 'tel:' + SHOP.phone.replace(/[^\d+]/g, '');
 if (SHOP.phone) for (const a of document.querySelectorAll('[data-phone]')) {
   a.href = tel;
-  a.textContent = 'โทร ' + SHOP.phone;
+  say(a, a.dataset.phone || 'โทร {n}', { n:SHOP.phone });
   a.hidden = false;
 }
-if (SHOP.reviews) { $('reviews').textContent = SHOP.reviews; $('reviews').hidden = false; }
-for (const t of SERVICES) {
-  const li = el('li'), a = el('a', t);
-  a.href = 'https://m.me/ChairojUseCar?text=' + encodeURIComponent('สวัสดี ขอสอบถามเรื่อง' + t);
+if (SHOP.reviews) { say($('reviews'), SHOP.reviews); $('reviews').hidden = false; }
+const ICONS = [
+  'M3 16v-4l2.5-6h13L21 12v4M3 12h18M3 16h18v3h-3v-3M3 16v3h3v-3M7 14h1M16 14h1',
+  'M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5',
+  'M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4',
+  'M5 3h10l4 4v14H5zM9 15l6-6M9.5 9.5h.01M14.5 14.5h.01',
+];
+for (const [i, x] of SERVICES.entries()) {
+  const li = el('li'), a = el('a');
+  a.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[i % ICONS.length]}"/></svg>`;
+  a.append(el('span', x));
+  chat(a, 'สวัสดี ขอสอบถามเรื่อง{x}', { x });
   a.target = '_blank'; a.rel = 'noopener';
   li.append(a);
   $('services').append(li);
@@ -51,10 +93,10 @@ for (const t of SERVICES) {
 
 /* โปรโมชั่น */
 if (PROMO.show) {
-  for (const k of ['title', 'detail', 'terms']) $('promo-' + k).textContent = PROMO[k];
+  for (const k of ['title', 'detail', 'terms']) say($('promo-' + k), PROMO[k]);
   $('promo-photo').src = PROMO.photo;
   $('promo-poster').href = PROMO.poster;
-  $('promo-ask').href = 'https://m.me/ChairojUseCar?text=' + encodeURIComponent(`สวัสดี ขอสอบถามโปรโมชั่น${PROMO.title.replace("\n", " ")}`);
+  chat($('promo-ask'), 'สวัสดี ขอสอบถามโปรโมชั่น ' + PROMO.title.replace('\n', ' '));
   $('promo').hidden = false;
 }
 
@@ -65,23 +107,30 @@ const link = (text, href, cls) => {
   if (/^http/.test(href)) { a.target = '_blank'; a.rel = 'noopener'; }
   return a;
 };
-const priceText = c => c.sold ? 'ขายแล้ว' : c.price ? c.price + ' บาท' : 'สอบถามราคา';
+const specs = list => {
+  const ul = el('ul', '', 'facts');
+  for (const [s, n] of list) if (n) ul.append(el('li', s, '', { n, x:n }));
+  return ul;
+};
+const priceEl = (tag, c, cls) => el(tag, c.sold ? 'ขายแล้ว' : c.price ? '{n} บาท' : 'สอบถามราคา', cls, { n:c.price });
 const photo = (src, alt) => Object.assign(el('img', '', 'ph'), { src, alt, width:1280, height:720 });
 
 if (CARS.length) {
-  const ul = el('ul', '', 'list');
+  const ul = el('ul', '', CARS.length < 3 ? 'list few' : 'list');
   for (const c of CARS) {
     const li = el('li', '', c.sold ? 'sold' : ''), pics = c.photos || [];
     const pic = link('', '#car-' + c.id, 'pic');
     pic.tabIndex = -1;
     pic.setAttribute('aria-hidden', 'true');
     pic.append(pics.length ? photo(pics[0], '') : el('div', 'ยังไม่มีรูป', 'ph'));
-    if (pics.length > 1) pic.append(el('span', pics.length + ' รูป', 'count'));
+    if (pics.length > 1) pic.append(el('span', '{n} รูป', 'count', { n:pics.length }));
     const go = link('ดูรถคันนี้', '#car-' + c.id, 'btn dark');
-    go.setAttribute('aria-label', 'ดูรถคันนี้ ' + c.name);
+    keep(go, 'aria-label', 'ดูรถคันนี้ {x}', { x:c.name });
     li.append(pic, el('h3', c.name),
-      el('p', [c.model && 'ปี ' + c.model, c.km && c.km + ' กม.', c.gear && 'เกียร์' + c.gear].filter(Boolean).join(', '), 'facts'),
-      el('p', priceText(c), 'price'), go);
+      specs([['ปี {n}', c.model], ['{n} กม.', c.km], ['เกียร์{x}', c.gear], ['{x}', c.engine]]));
+    const buy = el('div', '', 'buy');
+    buy.append(priceEl('p', c, 'price'), go);
+    li.append(buy);
     li.dataset.type = c.type || '';
     li.dataset.price = String(c.price || '').replace(/\D/g, '') || 0;
     li.dataset.year = c.model || 0;
@@ -92,9 +141,9 @@ if (CARS.length) {
     const set = el('fieldset');
     set.append(el('legend', 'เลือกแบบรถ', 'sr'));
     const chips = el('div', '', 'chips');
-    for (const t of ['ทั้งหมด', ...types]) {
-      const l = radio('show', t, '', t === 'ทั้งหมด');
-      l.append(el('span', t));
+    for (const x of ['ทั้งหมด', ...types]) {
+      const l = radio('show', x, '', x === 'ทั้งหมด');
+      l.append(el('span', x));
       chips.append(l);
     }
     chips.addEventListener('change', e => {
@@ -106,7 +155,7 @@ if (CARS.length) {
   if (CARS.length > 1) {
     const l = el('label', '', 'sort'), s = el('select'), start = [...ul.children];
     l.append(el('span', 'เรียงตาม'));
-    for (const [v, t] of [['', 'แนะนำ'], ['low', 'ราคาต่ำไปสูง'], ['high', 'ราคาสูงไปต่ำ'], ['new', 'ปีใหม่กว่าก่อน']]) s.append(Object.assign(el('option', t), { value:v }));
+    for (const [v, x] of [['', 'แนะนำ'], ['low', 'ราคาต่ำไปสูง'], ['high', 'ราคาสูงไปต่ำ'], ['new', 'ปีใหม่กว่าก่อน']]) s.append(Object.assign(el('option', x), { value:v }));
     s.addEventListener('change', () => {
       const by = { low:(a, b) => a.dataset.price - b.dataset.price, high:(a, b) => b.dataset.price - a.dataset.price, new:(a, b) => b.dataset.year - a.dataset.year }[s.value];
       ul.append(...(by ? [...start].sort(by) : start));
@@ -119,23 +168,60 @@ if (CARS.length) {
   $('stock').replaceChildren(bar, ul, more);
 }
 
-function gallery(c) {
+/* วิดีโอจาก Facebook */
+VIDEOS.forEach((v, i) => {
+  const li = el('li'), id = (v.url.match(/\/(?:reel|videos)\/(\d+)/) || [])[1];
+  if (id) {
+    const f = document.createElement('iframe');
+    f.src = 'https://www.facebook.com/plugins/video.php?show_text=false&width=267&href=' + encodeURIComponent(v.url);
+    f.loading = 'lazy'; f.allowFullscreen = true; f.allow = 'encrypted-media; picture-in-picture; web-share';
+    keep(f, 'title', v.title || 'วิดีโอ {n}', { n:i + 1 });
+    li.append(f);
+  }
+  const go = link('', v.url, 'clip');
+  go.append(el('strong', v.title || 'วิดีโอ {n}', '', { n:i + 1 }), el('span', 'ดูบน Facebook'));
+  li.append(go);
+  $('clips').append(li);
+});
+$('videos').hidden = !VIDEOS.length;
+
+function gallery(c, start = 0, big = false) {
   const box = el('div', '', 'gallery'), n = c.photos.length;
   let at = 0;
   const main = photo(c.photos[0], ''), frame = el('div', '', 'frame'), row = el('div', '', 'thumbs'), count = el('span', '', 'count');
   function show(i) {
     at = (i + n) % n;
     main.src = c.photos[at];
-    main.alt = `${c.name} รูปที่ ${at + 1} จาก ${n}`;
+    keep(main, 'alt', '{x} รูปที่ {i} จาก {n}', { x:c.name, i:at + 1, n });
     count.textContent = `${at + 1} / ${n}`;
     [...row.children].forEach((x, k) => x.setAttribute('aria-pressed', k === at));
+    const th = row.children[at];
+    if (th) row.scrollTo({ left:th.offsetLeft - (row.clientWidth - th.offsetWidth) / 2, behavior:'smooth' });
   }
-  frame.append(main);
+  if (big) frame.append(main);
+  else {
+    const open = el('button', '', 'open');
+    open.type = 'button';
+    keep(open, 'aria-label', 'ขยายรูป');
+    open.append(main);
+    open.addEventListener('click', () => {
+      const g = gallery(c, at, true);
+      $('zoom-box').replaceChildren(g);
+      $('zoom').onkeydown = e => {
+        const b = g.querySelector({ ArrowLeft:'.prev', ArrowRight:'.next' }[e.key] || '#none');
+        if (b) b.click();
+      };
+      $('zoom').onclose = () => show(g.at());
+      $('zoom').showModal();
+    });
+    frame.append(open);
+  }
+  box.at = () => at;
   if (n > 1) {
     for (const [cls, label, step] of [['prev', 'รูปก่อนหน้า', -1], ['next', 'รูปถัดไป', 1]]) {
       const b = el('button', '', 'step ' + cls);
       b.type = 'button';
-      b.setAttribute('aria-label', label);
+      keep(b, 'aria-label', label);
       b.addEventListener('click', () => show(at + step));
       frame.append(b);
     }
@@ -143,7 +229,7 @@ function gallery(c) {
     c.photos.forEach((src, i) => {
       const b = el('button');
       b.type = 'button';
-      b.setAttribute('aria-label', `ดูรูปที่ ${i + 1}`);
+      keep(b, 'aria-label', 'ดูรูปที่ {n}', { n:i + 1 });
       b.append(Object.assign(el('img'), { src, alt:'', width:160, height:120 }));
       b.addEventListener('click', () => show(i));
       row.append(b);
@@ -155,31 +241,44 @@ function gallery(c) {
       if (Math.abs(d) > 40) show(at + (d < 0 ? 1 : -1));
     });
   }
-  box.append(frame, row);
-  show(0);
+  box.append(frame);
+  if (!big) box.append(row);
+  show(start);
   return box;
 }
 
 function carPage(c) {
   const info = el('div', '', 'info'), dl = el('dl'), body = el('div', '', 'detail');
-  const h = el('h1', c.name);
+  const extra = el('div', '', 'extra'), h = el('h1', c.name);
   h.tabIndex = -1;
-  info.append(h, el('p', priceText(c), 'price'));
-  for (const [k, v] of [['รุ่นปี', c.model], ['จดทะเบียนปี', c.registered], ['ใช้งานมา', c.km && c.km + ' กม.'], ['แบบรถ', c.type], ['เครื่องยนต์', c.engine], ['เกียร์', c.gear], ['สี', c.color], ['รับประกัน', c.warranty]]) {
+  info.append(h, priceEl('p', c, 'price'));
+  for (const [k, v] of [['รุ่นปี', c.model], ['จดทะเบียนปี', c.registered], ['ใช้งานมา', c.km && ['{n} กม.', { n:c.km }]], ['แบบรถ', c.type], ['เครื่องยนต์', c.engine], ['เกียร์', c.gear], ['สี', c.color], ['รับประกัน', c.warranty]]) {
     if (!v) continue;
     const d = el('div');
-    d.append(el('dt', k), el('dd', v));
+    const [s, vars] = [].concat(v);
+    d.append(el('dt', k), el('dd', s, '', vars));
     dl.append(d);
   }
   if (dl.children.length) info.append(dl);
   if (c.points && c.points.length) {
     const pl = el('ul', '', 'points');
-    c.points.forEach(t => pl.append(el('li', t)));
-    info.append(el('h2', 'รายละเอียด'), pl);
+    c.points.forEach(x => pl.append(el('li', x)));
+    extra.append(el('h2', 'รายละเอียดจากร้าน'), pl);
+  }
+  if (c.finance && !c.sold) {
+    const f = el('div', '', 'fin');
+    f.append(el('h2', 'ตัวอย่างค่างวด'), el('p', c.finance), el('p', 'ตัวเลขโดยประมาณ ยอดจริงและจำนวนงวดขึ้นอยู่กับการอนุมัติของไฟแนนซ์', 'note'));
+    info.append(f);
   }
   if (!c.sold) {
-    info.append(link('ถามเรื่องคันนี้ทาง Messenger', 'https://m.me/ChairojUseCar?text=' + encodeURIComponent(`สวัสดี สนใจ ${c.name}${c.model ? ' ปี ' + c.model : ''} คันนี้ยังอยู่ไหม`), 'btn'));
-    if (SHOP.phone) info.append(link('โทร ' + SHOP.phone, tel, 'btn dark'));
+    const m = link('ถามเรื่องคันนี้ทาง Messenger', 'https://m.me/ChairojUseCar', 'btn');
+    askCar(m, c);
+    info.append(m);
+    if (SHOP.phone) {
+      const b = link('', tel, 'btn dark');
+      say(b, 'โทร {n}', { n:SHOP.phone });
+      info.append(b);
+    }
     const p = +String(c.price || '').replace(/\D/g, '');
     if (p) {
       const l = link('คำนวณค่างวดคันนี้', '#loan', 'calc');
@@ -188,16 +287,17 @@ function carPage(c) {
     }
   }
   body.append(c.photos && c.photos.length ? gallery(c) : el('div', 'ยังไม่มีรูป', 'ph'), info);
+  if (extra.children.length) body.append(extra);
   const out = [link('กลับไปดูรถทั้งหมด', '#cars', 'back'), body];
   const others = CARS.filter(x => x !== c && !x.sold).slice(0, 3);
   if (others.length) {
     const nav = el('div', '', 'others');
     nav.append(el('h2', 'รถคันอื่น'));
     for (const o of others) {
-      const a = link('', '#car-' + o.id), t = el('span');
+      const a = link('', '#car-' + o.id), s = el('span');
       if (o.photos && o.photos.length) a.append(photo(o.photos[0], ''));
-      t.append(el('strong', o.name), el('span', priceText(o)));
-      a.append(t);
+      s.append(el('strong', o.name), priceEl('span', o));
+      a.append(s);
       nav.append(a);
     }
     out.push(nav);
@@ -207,27 +307,49 @@ function carPage(c) {
 }
 
 const siteTitle = document.title;
+const askCar = (a, c) => chat(a, 'สวัสดี สนใจ {x} ปี {n} คันนี้ยังอยู่ไหม', { x:c.name, n:c.model });
+$('zoom').addEventListener('click', e => { if (e.target === $('zoom') || e.target.closest('.close')) $('zoom').close(); });
+
+/* เมนูบนมือถือ */
+function menu(open) {
+  $('menu').setAttribute('aria-expanded', open);
+  $('nav').classList.toggle('open', open);
+}
+$('menu').addEventListener('click', () => menu($('menu').getAttribute('aria-expanded') !== 'true'));
+$('nav').addEventListener('click', e => { if (e.target.closest('a')) menu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('nav').classList.contains('open')) { menu(false); $('menu').focus(); } });
+
+/* ปุ่มติดต่อด้านล่างจอบนมือถือ แสดงเมื่อเลื่อนพ้นภาพหน้าปก */
+const cover = document.querySelector('.hero');
+let coverSeen = true;
+const bar = () => $('bar').classList.toggle('on', !$('carview').hidden || !coverSeen);
+new IntersectionObserver(([e]) => { coverSeen = e.isIntersecting; bar(); }).observe(cover);
+
 function route() {
   const id = decodeURIComponent(location.hash.slice(1));
   const c = id.startsWith('car-') && CARS.find(x => 'car-' + x.id === id);
   const wasCar = !$('carview').hidden;
   $('home').hidden = !!c;
   $('carview').hidden = !c;
-  document.title = c ? `${c.name} | ชัยโรจน์ ยูสคาร์` : siteTitle;
+  if ($('zoom').open) $('zoom').close();
+  if (c && !c.sold) askCar($('bar-chat'), c); else chat($('bar-chat'));
+  bar();
+  document.title = c ? `${t(c.name)} | ${t('ชัยโรจน์ ยูสคาร์')}` : t(siteTitle);
   if (c) {
     const h = carPage(c);
     scrollTo({ top:0, behavior:'instant' });
     if (window.routed) h.focus({ preventScroll:true });
   } else if (wasCar) {
-    const t = id && $(id);
-    if (t) t.scrollIntoView({ behavior:'instant' }); else scrollTo({ top:0, behavior:'instant' });
+    const to = id && $(id);
+    if (to) to.scrollIntoView({ behavior:'instant' }); else scrollTo({ top:0, behavior:'instant' });
   }
   window.routed = true;
 }
 
 /* ค่างวดแบบดอกเบี้ยคงที่ */
 for (const m of [12, 24, 36, 48, 60, 72, 84]) {
-  const l = radio('term', m, m + ' เดือน', m === 60);
+  const l = radio('term', m, '', m === 60);
+  keep(l.firstChild, 'aria-label', '{n} เดือน', { n:m });
   l.append(el('span', String(m)));
   $('terms').append(l);
 }
@@ -235,12 +357,12 @@ function loan() {
   const price = +$('price').value, down = +$('down').value, rate = +$('rate').value;
   const months = +document.querySelector('[name=term]:checked').value;
   const fin = price * (1 - down / 100), int = fin * rate / 100 * months / 12;
-  $('price-o').textContent = baht(price) + ' บาท';
-  $('down-o').textContent = `${down}% (${baht(price * down / 100)} บาท)`;
+  say($('price-o'), '{n} บาท', { n:baht(price) });
+  say($('down-o'), '{p}% ({n} บาท)', { p:down, n:baht(price * down / 100) });
   $('rate-o').textContent = rate + '%';
   $('pay').textContent = baht((fin + int) / months);
-  $('fin').textContent = baht(fin) + ' บาท';
-  $('int').textContent = baht(int) + ' บาท';
+  say($('fin'), '{n} บาท', { n:baht(fin) });
+  say($('int'), '{n} บาท', { n:baht(int) });
 }
 $('loan').addEventListener('input', loan);
 loan();
@@ -251,7 +373,7 @@ const spots = tips.map((li, i) => {
   const b = el('button'), name = li.querySelector('h3').textContent;
   b.type = 'button';
   b.append(el('span', String(i + 1)));
-  b.setAttribute('aria-label', `${i + 1} ${name}`);
+  keep(b, 'aria-label', '{n} {x}', { n:i + 1, x:name });
   b.style.left = li.dataset.x + '%';
   b.style.top = li.dataset.y + '%';
   b.addEventListener('click', () => { show(i); li.scrollIntoView({ block:'nearest', behavior:'smooth' }); });
@@ -268,23 +390,56 @@ show(0);
 function contact(label, text, href) {
   if (!text) return;
   const d = el('div'), dd = el('dd');
-  if (href) { const a = el('a', text); a.href = href; dd.append(a); } else dd.textContent = text;
+  if (href) { const a = el('a', text); a.dir = 'ltr'; a.href = href; dd.append(a); } else say(dd, text);
   d.append(el('dt', label), dd);
   $('contacts').append(d);
 }
 contact('โทร', SHOP.phone, tel);
 contact('ไลน์', SHOP.line, 'https://line.me/R/ti/p/' + (SHOP.line[0] === '@' ? '' : '~') + encodeURIComponent(SHOP.line));
+contact('อีเมล', SHOP.email, 'mailto:' + SHOP.email);
 contact('เวลาเปิด', SHOP.hours);
 contact('ที่อยู่', SHOP.address);
 
 /* แผนที่ แสดงเมื่อใส่ location ใน shop.js แล้ว */
+let setMap = () => {};
 if (SHOP.location) {
+  // ถ้าหน้าที่เปิดอยู่ไม่ยอมให้ฝังแผนที่ ให้แสดงรูปหน้าร้านแทน
+  addEventListener('securitypolicyviolation', e => {
+    if (/frame/.test(e.effectiveDirective)) $('map').replaceChildren(Object.assign(el('img'), { src:'shop.jpg', alt:'หน้าร้านชัยโรจน์ ยูสคาร์' }));
+  });
   const q = encodeURIComponent(SHOP.location);
-  $('gmap').src = `https://www.google.com/maps?q=${q}&z=16&hl=th&output=embed`;
+  setMap = () => { const u = `https://www.google.com/maps?q=${q}&z=16&hl=${{ 'zh-Hans':'zh-CN', 'ms-Arab':'ms' }[lang] || lang}&output=embed`; if ($('gmap') && $('gmap').src !== u) $('gmap').src = u; };
   $('go').href = `https://www.google.com/maps/dir/?api=1&destination=${q}`;
-  $('addr').textContent = SHOP.address;
+  say($('addr'), SHOP.address);
   $('way').hidden = $('nav-way').hidden = false;
 }
 
+/* เลือกภาษา: จำไว้ในเครื่อง และใส่ใน ?lang= เพื่อส่งลิงก์ภาษานั้นให้ลูกค้าได้ */
+function setLang(l) {
+  lang = LANGS.some(x => x[0] === l) ? l : 'th';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ms-Arab' ? 'rtl' : 'ltr';
+  $('lang').value = lang;
+  translate(document.body);
+  for (const [a, m] of chats) chat(a, ...m);
+  pick();
+  setMap();
+  const c = CARS.find(x => '#car-' + x.id === location.hash);
+  document.title = c ? `${t(c.name)} | ${t('ชัยโรจน์ ยูสคาร์')}` : t(siteTitle);
+}
+for (const [v, name] of LANGS) {
+  const o = document.createElement('option');
+  o.value = v; o.lang = v; o.textContent = name;
+  $('lang').append(o);
+}
+$('lang').addEventListener('change', e => {
+  setLang(e.target.value);
+  try { localStorage.setItem('lang', lang); } catch {}
+  try { history.replaceState(null, '', (lang === 'th' ? location.pathname : '?lang=' + lang) + location.hash); } catch {}
+});
+let saved = new URLSearchParams(location.search).get('lang');
+try { saved = saved || localStorage.getItem('lang'); } catch {}
+
 addEventListener('hashchange', route);
 route();
+setLang(saved);

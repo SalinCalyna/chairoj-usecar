@@ -12,6 +12,11 @@
 <meta property="og:image" content="https://salincalyna.github.io/chairoj-usecar/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#121212">
+<link rel="alternate" hreflang="th" href="https://salincalyna.github.io/chairoj-usecar/">
+<link rel="alternate" hreflang="ms" href="https://salincalyna.github.io/chairoj-usecar/?lang=ms">
+<link rel="alternate" hreflang="en" href="https://salincalyna.github.io/chairoj-usecar/?lang=en">
+<link rel="alternate" hreflang="zh-Hans" href="https://salincalyna.github.io/chairoj-usecar/?lang=zh-Hans">
+<link rel="alternate" hreflang="ms-Arab" href="https://salincalyna.github.io/chairoj-usecar/?lang=ms-Arab">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anuphan-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -22,8 +27,10 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./" aria-label="ชัยโรจน์ ยูสคาร์ หน้าแรก"><svg aria-hidden="true"><use href="#logo"/></svg></a>
-    <nav aria-label="เมนูหลัก">
+    <a class="brand" href="#" aria-label="ชัยโรจน์ ยูสคาร์ หน้าแรก"><svg aria-hidden="true"><use href="#logo"/></svg></a>
+    <label class="lang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><select id="lang" aria-label="ภาษา"></select></label>
+    <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="เมนู"><span></span></button>
+    <nav id="nav" aria-label="เมนูหลัก">
       <a href="#cars">รถที่มีตอนนี้</a>
       <a href="#loan">คำนวณค่างวด</a>
       <a href="#check">เช็กก่อนซื้อ</a>
@@ -36,6 +43,8 @@
 </header>
 
 <main id="carview" class="wrap" hidden></main>
+<div class="bar" id="bar"><a class="btn dark" data-phone="โทรหาร้าน" hidden></a><a class="btn" id="bar-chat" href="https://m.me/ChairojUseCar" target="_blank" rel="noopener">ส่งข้อความ</a></div>
+<dialog id="zoom" aria-label="ดูรูปขยาย"><button class="close" type="button" aria-label="ปิด"></button><div id="zoom-box"></div></dialog>
 
 <main id="home">
 <div class="hero" id="main">
@@ -52,18 +61,6 @@
 </div>
 <ul class="services" id="services" aria-label="บริการของร้าน"></ul>
 
-<section class="promo" id="promo" hidden>
-  <div class="wrap">
-    <a id="promo-poster" target="_blank" rel="noopener"><img id="promo-photo" width="1122" height="570" loading="lazy" alt="ดูโปสเตอร์โปรโมชั่นเต็ม"></a>
-    <div>
-      <h2 id="promo-title"></h2>
-      <p class="lead" id="promo-detail"></p>
-      <p id="promo-terms"></p>
-      <a class="btn" id="promo-ask" target="_blank" rel="noopener">สอบถามโปรโมชั่น</a>
-    </div>
-  </div>
-</section>
-
 <section class="stock wrap" id="cars">
   <h2>รถที่มีตอนนี้</h2>
   <div id="stock">
@@ -72,6 +69,25 @@
         <p>ดูรูปและรายละเอียดรถแต่ละคันได้ที่เพจของร้าน</p>
         <a class="btn" href="https://www.facebook.com/ChairojUseCar" target="_blank" rel="noopener">ดูรถบนเพจ Facebook</a>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="videos" id="videos" hidden>
+  <div class="wrap">
+    <h2>วิดีโอจากร้าน</h2>
+    <ul id="clips"></ul>
+  </div>
+</section>
+
+<section class="promo" id="promo" hidden>
+  <div class="wrap">
+    <a id="promo-poster" target="_blank" rel="noopener"><img id="promo-photo" width="1122" height="570" loading="lazy" alt="ดูโปสเตอร์โปรโมชั่นเต็ม"></a>
+    <div>
+      <h2 id="promo-title"></h2>
+      <p class="lead" id="promo-detail"></p>
+      <p id="promo-terms"></p>
+      <a class="btn" id="promo-ask" target="_blank" rel="noopener">สอบถามโปรโมชั่น</a>
     </div>
   </div>
 </section>
@@ -188,7 +204,7 @@
       <p id="addr"></p>
       <a class="btn" id="go" target="_blank" rel="noopener">นำทางด้วย Google Maps</a>
     </div>
-    <iframe id="gmap" title="แผนที่ร้านชัยโรจน์ ยูสคาร์" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <div id="map"><iframe id="gmap" title="แผนที่ร้านชัยโรจน์ ยูสคาร์" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
   </div>
 </section>
 </main>
@@ -206,6 +222,7 @@
   </div>
 </footer>
 <script src="shop.js"></script>
+<script src="lang.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
