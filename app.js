@@ -121,4 +121,13 @@ function contact(label, text, href) {
 contact('โทร', SHOP.phone, 'tel:' + SHOP.phone.replace(/[^\d+]/g, ''));
 contact('ไลน์', SHOP.line, 'https://line.me/R/ti/p/' + (SHOP.line[0] === '@' ? '' : '~') + encodeURIComponent(SHOP.line));
 contact('เวลาเปิด', SHOP.hours);
-contact('ที่อยู่', SHOP.address || (SHOP.map && 'ดูแผนที่'), SHOP.map);
+contact('ที่อยู่', SHOP.address);
+
+/* แผนที่ แสดงเมื่อใส่ location ใน shop.js แล้ว */
+if (SHOP.location) {
+  const q = encodeURIComponent(SHOP.location.replace(/\s/g, ''));
+  $('gmap').src = `https://www.google.com/maps?q=${q}&z=16&hl=th&output=embed`;
+  $('go').href = `https://www.google.com/maps/dir/?api=1&destination=${q}`;
+  $('addr').textContent = SHOP.address;
+  $('way').hidden = $('nav-way').hidden = false;
+}

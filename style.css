@@ -3,6 +3,7 @@
 @font-face{font-family:Anuphan;src:url(fonts/anuphan-700.woff2) format('woff2');font-weight:700;font-display:swap}
 :root{--red:#C40011;--maroon:#7A000B;--deep:#5E0008;--yellow:#FFC42E;--aqua:#CFE8EC;--ink:#24191A;--soft:#6B5557;--line:#E6D9DA}
 *{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font:400 1.0625rem/1.7 Anuphan,'Noto Sans Thai',sans-serif;color:var(--ink);background:#fff;overflow-x:hidden}
 .wrap{width:min(1160px,100% - 40px);margin-inline:auto}
@@ -112,6 +113,12 @@ dd{font-weight:500;margin:0}
 .docs li::before{content:'';position:absolute;left:5px;top:18px;width:8px;height:14px;border:solid var(--red);border-width:0 3px 3px 0;transform:rotate(42deg)}
 .docs p{margin-top:16px;color:var(--soft)}
 
+.way{background:var(--yellow);padding-block:80px}
+.way .wrap{display:grid;grid-template-columns:1fr 1.7fr;gap:56px;align-items:center}
+.way h2{color:var(--maroon)}
+.way p{font-size:1.125rem;margin-block:12px 22px}
+.way iframe{display:block;width:100%;height:420px;border:0;border-radius:6px;background:var(--aqua)}
+
 footer{background:var(--maroon);color:#fff;padding-top:56px}
 footer .wrap{display:grid;grid-template-columns:150px 1fr auto;gap:48px;align-items:end}
 footer .man{display:block;width:150px}
@@ -131,10 +138,10 @@ footer :focus-visible{outline-color:var(--yellow);box-shadow:none}
   .scene{margin-top:20px;justify-content:center}
   .scene .man{width:26%;margin-right:0}.scene .car{width:74%}
   .strip label{flex-basis:104px}
-  .order,.loan .wrap{grid-template-columns:1fr}
+  .order,.loan .wrap,.way .wrap{grid-template-columns:1fr}
   .opts{flex-wrap:wrap;gap:20px 32px}
   .send{flex-direction:column;align-items:stretch}.msg{max-width:none}
-  .stock,.docs{padding-block:60px}.loan,.check{padding-block:56px}
+  .stock,.docs{padding-block:60px}.loan,.check,.way{padding-block:56px}.way .wrap{gap:28px}.way iframe{height:320px}
   .loan .wrap{gap:36px}
   .cols{grid-template-columns:1fr}
   .empty{gap:16px}.empty svg{width:96px}.empty p{font-size:1.125rem}.empty>div{padding-bottom:24px}.empty .btn{padding-inline:16px}
