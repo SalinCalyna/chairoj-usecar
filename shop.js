@@ -8,13 +8,23 @@ const SHOP = {
   // ตำแหน่งร้าน: ใส่พิกัดจาก Google Maps เช่น '13.7563,100.5018' แล้วแผนที่กับปุ่มนำทางจะขึ้นเอง
   // วิธีดูพิกัด: คลิกขวาที่หมุดร้านใน Google Maps แล้วกดตัวเลขบรรทัดแรกเพื่อคัดลอก
   location: '',
-  cover: '',     // รูปหน้าร้านหรือรูปรถจริงของร้าน เป็นพื้นหลังด้านบน เช่น 'cars/shop.jpg'
+  cover: 'cover.jpg',  // รูปใหญ่ด้านบน ใช้รูปแนวนอนที่มีท้องฟ้าหรือพื้นที่ว่างด้านบน
+  coverAlt: 'Toyota Yaris สีขาว จอดริมทะเล',
   hours: '',     // เวลาเปิดปิด
 };
 
-// เพิ่มรถหนึ่งคันต่อหนึ่งก้อน { ... } แล้วคั่นด้วยจุลภาค
-// รูปให้อัปโหลดไว้ในโฟลเดอร์ cars/ แล้วใส่ชื่อไฟล์ใน photo
-// ตัวอย่าง (ลบ // ข้างหน้าออกเมื่อจะใช้):
+// รถหนึ่งคันคือหนึ่งก้อน { ... } คั่นแต่ละคันด้วยจุลภาค
+// อัปโหลดรูปไว้ในโฟลเดอร์ cars/ แล้วใส่ชื่อไฟล์ใน photos รูปแรกคือรูปใหญ่
+// ขายแล้วให้เปลี่ยน sold เป็น true
 const CARS = [
-  // { name: 'ยี่ห้อ รุ่น', year: '2563', km: '45,000', price: '399,000', photo: 'cars/ชื่อไฟล์.jpg', sold: false },
+  {
+    name: 'Toyota Yaris 1.2 เกียร์ AT',
+    price: '249,000',
+    model: '2015',      // รุ่นปี
+    registered: '2016', // ปีที่จดทะเบียน
+    km: '140,000',
+    warranty: 'เครื่องยนต์และเกียร์ 3 เดือน',
+    sold: false,
+    photos: ['cars/yaris-front.jpg', 'cars/yaris-side.jpg', 'cars/yaris-rear-left.jpg', 'cars/yaris-rear.jpg', 'cars/yaris-front-wheel.jpg', 'cars/yaris-engine.jpg', 'cars/yaris-cabin.jpg', 'cars/yaris-door.jpg'],
+  },
 ];

@@ -33,35 +33,74 @@ $('pick').addEventListener('change', pick);
 $('pick').addEventListener('submit', e => e.preventDefault());
 pick();
 
-/* รูปหน้าร้านหรือรูปรถจริงเป็นพื้นหลังด้านบน */
-if (SHOP.cover) {
-  $('stage').style.setProperty('--cover', `url("${SHOP.cover}")`);
-  $('stage').classList.add('photo');
-}
+/* รูปใหญ่ด้านบน และแถบรถแนะนำ (คันแรกที่ยังไม่ขาย) */
+if (SHOP.cover) { $('cover').src = SHOP.cover; $('cover').alt = SHOP.coverAlt || ''; }
+const top1 = CARS.find(c => !c.sold);
+if (top1) {
+  const a = el('a', 'ดูรายละเอียดรถ', 'btn');
+  a.href = '#cars';
+  const facts = el('p', [top1.model && 'ปี ' + top1.model, top1.km && top1.km + ' กม.'].filter(Boolean).join(', '), 'facts');
+  $('feature').append(el('p', top1.name, 'name'), facts, el('p', top1.price ? top1.price + ' บาท' : '', 'price'), a);
+} else $('feature').parentElement.remove();
 
 /* รายการรถจาก shop.js */
+function gallery(c) {
+  const box = el('div', '', 'gallery'), main = el('img', '', 'ph'), n = c.photos.length;
+  Object.assign(main, { src:c.photos[0], alt:`${c.name} รูปที่ 1 จาก ${n}`, width:1280, height:720 });
+  box.append(main);
+  if (n > 1) {
+    const row = el('div', '', 'thumbs');
+    c.photos.forEach((src, i) => {
+      const b = el('button'), im = el('img');
+      b.type = 'button';
+      b.setAttribute('aria-label', `ดูรูปที่ ${i + 1}`);
+      b.setAttribute('aria-pressed', i === 0);
+      Object.assign(im, { src, alt:'', loading:'lazy', width:160, height:90 });
+      b.append(im);
+      b.addEventListener('click', () => {
+        main.src = src; main.alt = `${c.name} รูปที่ ${i + 1} จาก ${n}`;
+        [...row.children].forEach(x => x.setAttribute('aria-pressed', x === b));
+      });
+      row.append(b);
+    });
+    box.append(row);
+  }
+  return box;
+}
 if (CARS.length) {
-  const ul = el('ul', '', 'list');
+  const ul = el('ul', '', CARS.length > 2 ? 'list grid' : 'list');
   for (const c of CARS) {
-    const li = el('li', '', c.sold ? 'sold' : '');
-    if (c.photo) {
-      const im = el('img', '', 'ph');
-      Object.assign(im, { src:c.photo, alt:c.name, loading:'lazy' });
-      li.append(im);
-    } else li.append(el('div', 'ยังไม่มีรูป', 'ph'));
-    li.append(el('h3', c.name));
-    li.append(el('p', [c.year && 'ปี ' + c.year, c.km && 'วิ่ง ' + c.km + ' กม.'].filter(Boolean).join('  ')));
-    if (c.sold) li.append(el('p', 'ขายแล้ว', 'price'));
-    else {
-      if (c.price) li.append(el('p', c.price + ' บาท', 'price'));
-      const a = el('a', 'ถามเรื่องคันนี้');
-      a.href = 'https://m.me/ChairojUseCar?text=' + encodeURIComponent(`สวัสดี สนใจ ${c.name}${c.year ? ' ปี ' + c.year : ''} คันนี้ยังอยู่ไหม`);
+    const li = el('li', '', c.sold ? 'sold' : ''), info = el('div', '', 'info');
+    li.append(c.photos && c.photos.length ? gallery(c) : el('div', 'ยังไม่มีรูป', 'ph'), info);
+    info.append(el('h3', c.name));
+    info.append(el('p', c.sold ? 'ขายแล้ว' : c.price ? c.price + ' บาท' : 'สอบถามราคา', 'price'));
+    const dl = el('dl');
+    for (const [k, v] of [['รุ่นปี', c.model], ['จดทะเบียนปี', c.registered], ['ใช้งานมา', c.km && c.km + ' กม.'], ['รับประกัน', c.warranty]]) {
+      if (!v) continue;
+      const d = el('div');
+      d.append(el('dt', k), el('dd', v));
+      dl.append(d);
+    }
+    info.append(dl);
+    if (!c.sold) {
+      const a = el('a', 'ถามเรื่องคันนี้ทาง Messenger', 'btn');
+      a.href = 'https://m.me/ChairojUseCar?text=' + encodeURIComponent(`สวัสดี สนใจ ${c.name}${c.model ? ' ปี ' + c.model : ''} คันนี้ยังอยู่ไหม`);
       a.target = '_blank'; a.rel = 'noopener';
-      li.append(a);
+      info.append(a);
+      const p = +String(c.price || '').replace(/\D/g, '');
+      if (p) {
+        const l = el('a', 'ลองคำนวณค่างวดคันนี้', 'calc');
+        l.href = '#loan';
+        l.addEventListener('click', () => { $('price').value = p; loan(); });
+        info.append(l);
+      }
     }
     ul.append(li);
   }
-  $('stock').replaceChildren(ul);
+  const more = el('p', '', 'more'), a = el('a', 'ดูรถคันอื่นบนเพจ Facebook');
+  a.href = 'https://www.facebook.com/ChairojUseCar'; a.target = '_blank'; a.rel = 'noopener';
+  more.append(a);
+  $('stock').replaceChildren(ul, more);
 }
 
 /* ค่างวดแบบดอกเบี้ยคงที่ */
@@ -91,8 +130,8 @@ const spots = tips.map((li, i) => {
   b.type = 'button';
   b.append(el('span', String(i + 1)));
   b.setAttribute('aria-label', `${i + 1} ${name}`);
-  b.style.left = (+li.dataset.x + 12) / 484 * 100 + '%';
-  b.style.top = (+li.dataset.y + 190) / 200 * 100 + '%';
+  b.style.left = li.dataset.x + '%';
+  b.style.top = li.dataset.y + '%';
   b.addEventListener('click', () => { show(i); li.scrollIntoView({ block:'nearest', behavior:'smooth' }); });
   $('spots').append(b);
   return b;
