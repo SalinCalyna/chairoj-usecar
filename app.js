@@ -81,7 +81,12 @@ if (CARS.length) {
       d.append(el('dt', k), el('dd', v));
       dl.append(d);
     }
-    info.append(dl);
+    if (dl.children.length) info.append(dl);
+    if (c.points && c.points.length) {
+      const pl = el('ul', '', 'points');
+      c.points.forEach(t => pl.append(el('li', t)));
+      info.append(pl);
+    }
     if (!c.sold) {
       const a = el('a', 'ถามเรื่องคันนี้ทาง Messenger', 'btn');
       a.href = 'https://m.me/ChairojUseCar?text=' + encodeURIComponent(`สวัสดี สนใจ ${c.name}${c.model ? ' ปี ' + c.model : ''} คันนี้ยังอยู่ไหม`);

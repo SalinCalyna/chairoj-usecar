@@ -66,9 +66,9 @@ section{scroll-margin-top:12px}
 .empty{margin-top:10px}
 .empty p{font-size:1.25rem;margin-bottom:16px;max-width:46ch}
 .list{list-style:none;padding:0;margin-top:28px;display:grid;gap:56px}
-.list li{display:grid;grid-template-columns:1.7fr 1fr;gap:24px 48px;align-items:start}
+.list>li{display:grid;grid-template-columns:1.7fr 1fr;gap:24px 48px;align-items:start}
 .list.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:48px 28px}
-.list.grid li{grid-template-columns:minmax(0,1fr);align-content:start}
+.list.grid>li{grid-template-columns:minmax(0,1fr);align-content:start}
 .gallery{min-width:0}
 .ph{display:grid;place-items:center;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--pale);color:var(--soft);border-radius:6px}
 .thumbs{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:8px}
@@ -82,8 +82,11 @@ section{scroll-margin-top:12px}
 .info dl{margin-block:12px 22px}
 .info dl div{display:flex;justify-content:space-between;gap:20px;padding-block:9px;border-bottom:1px solid var(--line)}
 .info dt{color:var(--soft);white-space:nowrap}.info dd{text-align:right}
+.points{list-style:disc;padding-left:1.2em;margin-bottom:22px}
+.points li{padding-left:4px}.points li::marker{color:var(--red)}
 .info .btn{width:100%}
 .calc{display:block;text-align:center;padding:12px 0;font-weight:500}
+.list>li+li{border-top:1px solid var(--line);padding-top:56px}.list.grid>li{border:0;padding:0}
 .sold .gallery{opacity:.55}.sold .price{color:var(--soft)}
 .more{margin-top:28px;font-weight:500}
 
@@ -150,7 +153,7 @@ footer :focus-visible{outline-color:#fff;box-shadow:none}
   .ask .wrap{grid-template-columns:minmax(0,1fr);gap:0}
   .ask .wrap>div{padding-block:36px 52px}
   figure{min-height:0;height:380px;margin-inline:-20px}figure img{width:300px;top:28px}
-  .loan .wrap,.way .wrap,.cols,.list li{grid-template-columns:minmax(0,1fr)}
+  .loan .wrap,.way .wrap,.cols,.list>li{grid-template-columns:minmax(0,1fr)}
   .opts{flex-wrap:wrap;gap:20px 32px}
   .send{flex-direction:column;align-items:stretch}.msg{max-width:none}
   .stock,.docs,.loan,.check,.way{padding-block:56px}
