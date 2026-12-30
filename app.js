@@ -7,7 +7,7 @@ let lang = 'th';
 const memo = new WeakMap();  // จำข้อความไทยต้นฉบับของแต่ละจุดไว้ เพื่อสลับภาษากลับไปมาได้
 const word = (s, l) => {
   if (l === 'th') return s;
-  if (s === SHOP.phone) return '\u2066' + s.replace(/^0/, '+66 ').replace(/-/g, ' ') + '\u2069';
+  if (/^0\d\d-\d{3}-\d{4}$/.test(s)) return '\u2066' + s.replace(/^0/, '+66 ').replace(/-/g, ' ') + '\u2069';
   const row = WORDS[s];
   return (row && row[LANGS.findIndex(x => x[0] === l) - 1]) || s;
 };
@@ -127,13 +127,13 @@ if (CARS.length) {
     const go = link('ดูรถคันนี้', '#car-' + c.id, 'btn dark');
     keep(go, 'aria-label', 'ดูรถคันนี้ {x}', { x:c.name });
     li.append(pic, el('h3', c.name),
-      specs([['ปี {n}', c.model], ['{n} กม.', c.km], ['เกียร์{x}', c.gear], ['{x}', c.engine]]));
+      specs([c.model ? ['ปี {n}', c.model] : ['จดทะเบียน {n}', c.registered], ['{n} กม.', c.km], ['เกียร์{x}', c.gear], ['{x}', c.engine]]));
     const buy = el('div', '', 'buy');
     buy.append(priceEl('p', c, 'price'), go);
     li.append(buy);
     li.dataset.type = c.type || '';
-    li.dataset.price = String(c.price || '').replace(/\D/g, '') || 0;
-    li.dataset.year = c.model || 0;
+    li.dataset.price = String(c.price || '').replace(/\D/g, '');
+    li.dataset.year = c.model || c.registered || 0;
     ul.append(li);
   }
   const types = [...new Set(CARS.map(c => c.type).filter(Boolean))], bar = el('div', '', 'filter');
@@ -157,7 +157,7 @@ if (CARS.length) {
     l.append(el('span', 'เรียงตาม'));
     for (const [v, x] of [['', 'แนะนำ'], ['low', 'ราคาต่ำไปสูง'], ['high', 'ราคาสูงไปต่ำ'], ['new', 'ปีใหม่กว่าก่อน']]) s.append(Object.assign(el('option', x), { value:v }));
     s.addEventListener('change', () => {
-      const by = { low:(a, b) => a.dataset.price - b.dataset.price, high:(a, b) => b.dataset.price - a.dataset.price, new:(a, b) => b.dataset.year - a.dataset.year }[s.value];
+      const by = { low:(a, b) => (a.dataset.price || 1e9) - (b.dataset.price || 1e9), high:(a, b) => b.dataset.price - a.dataset.price, new:(a, b) => b.dataset.year - a.dataset.year }[s.value];
       ul.append(...(by ? [...start].sort(by) : start));
     });
     l.append(s);
@@ -165,6 +165,15 @@ if (CARS.length) {
   }
   const more = el('p', '', 'more');
   more.append(link('ดูรถคันอื่นบนเพจ Facebook', 'https://www.facebook.com/ChairojUseCar'));
+  if (CARS.length > 6) {
+    ul.classList.add('less');
+    const all = el('button', 'ดูรถทั้งหมด {n} คัน', 'btn dark all', { n:CARS.length });
+    all.type = 'button';
+    const open = () => { ul.classList.remove('less'); all.remove(); };
+    all.addEventListener('click', () => { open(); ul.children[6].querySelector('.btn').focus({ preventScroll:true }); });
+    bar.addEventListener('change', open);
+    more.prepend(all);
+  }
   $('stock').replaceChildren(bar, ul, more);
 }
 
@@ -280,7 +289,7 @@ function carPage(c) {
       info.append(b);
     }
     const p = +String(c.price || '').replace(/\D/g, '');
-    if (p) {
+    if (p && !c.cash) {
       const l = link('คำนวณค่างวดคันนี้', '#loan', 'calc');
       l.addEventListener('click', () => { $('price').value = p; loan(); });
       info.append(l);
@@ -289,7 +298,7 @@ function carPage(c) {
   body.append(c.photos && c.photos.length ? gallery(c) : el('div', 'ยังไม่มีรูป', 'ph'), info);
   if (extra.children.length) body.append(extra);
   const out = [link('กลับไปดูรถทั้งหมด', '#cars', 'back'), body];
-  const others = CARS.filter(x => x !== c && !x.sold).slice(0, 3);
+  const others = CARS.filter(x => x !== c && !x.sold).sort((a, b) => (b.type === c.type) - (a.type === c.type)).slice(0, 3);
   if (others.length) {
     const nav = el('div', '', 'others');
     nav.append(el('h2', 'รถคันอื่น'));
@@ -307,7 +316,14 @@ function carPage(c) {
 }
 
 const siteTitle = document.title;
-const askCar = (a, c) => chat(a, 'สวัสดี สนใจ {x} ปี {n} คันนี้ยังอยู่ไหม', { x:c.name, n:c.model });
+let place = 0;  // จำตำแหน่งที่เลื่อนค้างไว้ก่อนเปิดหน้ารถ
+document.addEventListener('click', e => {
+  const l = e.target.closest('a[href^="#"]');
+  if (!l) return;
+  if (!$('home').hidden && l.hash.startsWith('#car-')) place = scrollY;
+  else if (l.closest('.top')) place = 0;
+});
+const askCar = (a, c) => chat(a, c.model ? 'สวัสดี สนใจ {x} ปี {n} คันนี้ยังอยู่ไหม' : 'สวัสดี สนใจ {x} จดทะเบียนปี {n} คันนี้ยังอยู่ไหม', { x:c.name, n:c.model || c.registered });
 $('zoom').addEventListener('click', e => { if (e.target === $('zoom') || e.target.closest('.close')) $('zoom').close(); });
 
 /* เมนูบนมือถือ */
@@ -341,7 +357,8 @@ function route() {
     if (window.routed) h.focus({ preventScroll:true });
   } else if (wasCar) {
     const to = id && $(id);
-    if (to) to.scrollIntoView({ behavior:'instant' }); else scrollTo({ top:0, behavior:'instant' });
+    if (place && (!id || id === 'cars')) scrollTo({ top:place, behavior:'instant' });
+    else if (to) to.scrollIntoView({ behavior:'instant' }); else scrollTo({ top:0, behavior:'instant' });
   }
   window.routed = true;
 }
@@ -394,7 +411,7 @@ function contact(label, text, href) {
   d.append(el('dt', label), dd);
   $('contacts').append(d);
 }
-contact('โทร', SHOP.phone, tel);
+for (const p of SHOP.people && SHOP.people.length ? SHOP.people : [{ name:'โทร', phone:SHOP.phone }]) contact(p.name, p.phone, 'tel:' + p.phone.replace(/[^\d+]/g, ''));
 contact('ไลน์', SHOP.line, 'https://line.me/R/ti/p/' + (SHOP.line[0] === '@' ? '' : '~') + encodeURIComponent(SHOP.line));
 contact('อีเมล', SHOP.email, 'mailto:' + SHOP.email);
 contact('เวลาเปิด', SHOP.hours);

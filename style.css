@@ -120,7 +120,10 @@ select{font:500 1.0625rem Anuphan,Naskh,'PingFang SC','Microsoft YaHei',sans-ser
 .list .price{font-size:1.75rem;white-space:nowrap}
 .pic{overflow:hidden;border-radius:6px}.pic .ph{transition:transform .4s}.list li:hover .ph{transform:scale(1.03)}
 .sold .pic{opacity:.55}.sold .price,.sold .btn{color:var(--soft)}.sold .btn{background:var(--pale)}
-.more{margin-top:36px;font-weight:500}
+.more{margin-top:40px;font-weight:500;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+.less>li:nth-child(n+7){display:none}
+.list>li[hidden]{display:none}
+button.btn{border:0;font-family:inherit;font-size:inherit;cursor:pointer}
 
 #carview{padding-block:20px 88px}
 .back{display:inline-block;padding:12px 0;margin-bottom:8px;font-weight:500}
