@@ -3,13 +3,8 @@ const baht = n => Math.round(n).toLocaleString('en-US');
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
 
 /* เลือกแบบรถ */
-const TYPES = { suv:'SUV', sedan:'รถเก๋ง', hatch:'แฮทช์แบ็ก', city:'รถเล็ก', cross:'ครอสโอเวอร์', ppv:'PPV', pickup4:'กระบะ 4 ประตู', pickup2:'กระบะตอนเดียว', mpv:'MPV', van:'รถตู้' };
-const COLORS = { white:'ขาว', black:'ดำ', silver:'เงิน', red:'แดง', yellow:'เหลือง' };
-let uid = 0;
-function drawCar(type, color) {
-  const id = 'k' + uid++, p = CAR_PALETTE[color];
-  return CAR_ART[type].svg.replace(/@([a-z])/g, (_, k) => p[k]).replace(/(id="|url\(#)/g, '$1' + id);
-}
+const TYPES = ['SUV', 'รถเก๋ง', 'แฮทช์แบ็ก', 'รถเล็ก', 'ครอสโอเวอร์', 'PPV', 'กระบะ 4 ประตู', 'กระบะตอนเดียว', 'MPV', 'รถตู้'];
+const COLORS = { ขาว:'#FFFFFF', ดำ:'#1F2327', เงิน:'#C6CBD0', แดง:'#C40011', เหลือง:'#FFC42E' };
 function radio(name, value, label, checked) {
   const l = el('label'), i = el('input');
   Object.assign(i, { type:'radio', name, value, checked });
@@ -17,34 +12,32 @@ function radio(name, value, label, checked) {
   l.append(i);
   return l;
 }
-for (const [k, name] of Object.entries(TYPES)) {
-  const l = radio('type', k, '', k === 'suv'), L = CAR_ART[k].L;
-  l.insertAdjacentHTML('beforeend', `<svg viewBox="${(L - 530) / 2} -212 530 220" aria-hidden="true">${drawCar(k, 'silver')}</svg>`);
-  l.append(el('span', name));
+for (const t of TYPES) {
+  const l = radio('type', t, '', t === 'SUV');
+  l.append(el('span', t));
   $('types').append(l);
 }
-for (const [k, name] of Object.entries(COLORS)) {
-  const l = radio('color', k, 'สี' + name, k === 'white');
+for (const [name, hex] of Object.entries(COLORS)) {
+  const l = radio('color', name, 'สี' + name, name === 'ขาว');
   l.title = 'สี' + name;
-  l.style.setProperty('--c', CAR_PALETTE[k].b);
+  l.style.setProperty('--c', hex);
   $('colors').append(l);
 }
-function pick(e) {
-  const f = new FormData($('pick')), t = f.get('type'), c = f.get('color'), b = $('budget').value;
-  const text = `สวัสดี สนใจ${/^[A-Z]/.test(TYPES[t]) ? ' ' : ''}${TYPES[t]} สี${COLORS[c]}${b ? ` งบไม่เกิน ${b} บาท` : ''} มีคันไหนแนะนำบ้าง`;
+function pick() {
+  const f = new FormData($('pick')), t = f.get('type'), b = $('budget').value;
+  const text = `สวัสดี สนใจ${/^[A-Z]/.test(t) ? ' ' : ''}${t} สี${f.get('color')}${b ? ` งบไม่เกิน ${b} บาท` : ''} มีคันไหนแนะนำบ้าง`;
   $('msg').textContent = text;
   $('send').href = 'https://m.me/ChairojUseCar?text=' + encodeURIComponent(text);
-  $('stage').dataset.color = c;
-  const car = $('car');
-  car.innerHTML = `<g transform="translate(${530 - CAR_ART[t].L})">${drawCar(t, c)}</g>`;
-  if (e && e.target.name === 'type') {
-    car.classList.remove('go'); void car.getBoundingClientRect(); car.classList.add('go');
-    e.target.parentElement.scrollIntoView({ block:'nearest', inline:'center', behavior:'smooth' });
-  }
 }
 $('pick').addEventListener('change', pick);
 $('pick').addEventListener('submit', e => e.preventDefault());
 pick();
+
+/* รูปหน้าร้านหรือรูปรถจริงเป็นพื้นหลังด้านบน */
+if (SHOP.cover) {
+  $('stage').style.setProperty('--cover', `url("${SHOP.cover}")`);
+  $('stage').classList.add('photo');
+}
 
 /* รายการรถจาก shop.js */
 if (CARS.length) {
