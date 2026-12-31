@@ -373,11 +373,21 @@ function route() {
 }
 
 /* ค่างวดแบบดอกเบี้ยคงที่ */
-for (const m of [12, 24, 36, 48, 60, 72, 84]) {
-  const l = radio('term', m, '', m === 60);
-  keep(l.firstChild, 'aria-label', '{n} เดือน', { n:m });
-  l.append(el('span', String(m)));
-  $('terms').append(l);
+function terms(name, box) {
+  for (const m of [12, 24, 36, 48, 60, 72, 84]) {
+    const l = radio(name, m, '', m === 60);
+    keep(l.firstChild, 'aria-label', '{n} เดือน', { n:m });
+    l.append(el('span', String(m)));
+    box.append(l);
+  }
+}
+terms('term', $('terms'));
+/* แปลงดอกเบี้ยคงที่เป็นแบบลดต้นลดดอกต่อปี */
+function eir(rate, months) {
+  const pay = (1 + rate / 100 * months / 12) / months;
+  let lo = 0, hi = .05;
+  for (let i = 0; i < 50; i++) { const r = (lo + hi) / 2; if (r / (1 - (1 + r) ** -months) > pay) hi = r; else lo = r; }
+  return lo * 1200;
 }
 function loan() {
   const price = +$('price').value, down = +$('down').value, rate = +$('rate').value;
@@ -389,9 +399,48 @@ function loan() {
   $('pay').textContent = baht((fin + int) / months);
   say($('fin'), '{n} บาท', { n:baht(fin) });
   say($('int'), '{n} บาท', { n:baht(int) });
+  say($('eir'), '{n}% ต่อปี', { n:eir(rate, months).toFixed(1) });
 }
 $('loan').addEventListener('input', loan);
 loan();
+
+/* วงเงินกู้โดยประมาณ: (รายได้ x สัดส่วน - หนี้เดิม) แล้วคิดย้อนเป็นเงินต้น */
+terms('bterm', $('bterms'));
+const PAPERS = {
+  'พนักงานประจำ': ['สลิปเงินเดือนหรือหนังสือรับรองเงินเดือน อายุไม่เกิน 3 เดือน', 'รายการเดินบัญชีย้อนหลัง 6 เดือน'],
+  'ข้าราชการ ผู้รับบำนาญ': ['สลิปเงินเดือน หนังสือรับรองเงินเดือน หรือเอกสารบำนาญ', 'รายการเดินบัญชีย้อนหลัง 6 เดือน'],
+  'เจ้าของกิจการ ค้าขาย': ['ทะเบียนพาณิชย์หรือหนังสือรับรองบริษัท ถ้ามี', 'รายการเดินบัญชีย้อนหลัง 6–12 เดือน', 'ภ.ง.ด. 90/91 ล่าสุด', 'รูปร้านและบิลขาย'],
+  'อาชีพอิสระ รับจ้าง เกษตรกร': ['รายการเดินบัญชีย้อนหลัง 6–12 เดือน', 'ภ.ง.ด. 90/91 หรือหนังสือรับรองหักภาษี (50 ทวิ)', 'สัญญาจ้าง ใบเสร็จ หรือบิลขาย'],
+};
+for (const x of Object.keys(PAPERS)) {
+  const b = radio('job', x, '', x === 'พนักงานประจำ');
+  b.append(el('span', x));
+  $('jobs').append(b);
+}
+function borrow() {
+  const num = id => Math.max(0, +$(id).value || 0), pick = n => document.querySelector(`[name=${n}]:checked`).value;
+  const share = +$('share').value, rate = +$('brate').value, months = +pick('bterm'), job = pick('job');
+  const pay = Math.max(0, num('income') * share / 100 - num('debt'));
+  const can = Math.floor(pay * months / (1 + rate / 100 * months / 12) / 1000) * 1000, buy = can + num('cash');
+  $('share-o').textContent = share + '%';
+  $('brate-o').textContent = rate + '%';
+  $('can').textContent = baht(can);
+  $('full').hidden = can > 0;
+  say($('can-pay'), '{n} บาท', { n:baht(pay) });
+  say($('can-buy'), '{n} บาท', { n:baht(buy) });
+  const price = c => +c.price.replace(/,/g, '');
+  const fits = can ? CARS.filter(c => c.price && !c.sold && !c.cash && price(c) <= buy).sort((x, y) => price(y) - price(x)) : [];
+  $('fits').replaceChildren();
+  if (fits.length) {
+    const ul = el('ul');
+    for (const c of fits.slice(0, 3)) { const li = el('li'), k = link(c.name, '#car-' + c.id); li.append(k, el('span', '{n} บาท', '', { n:c.price })); ul.append(li); }
+    $('fits').append(el('p', 'รถในงบนี้ {n} คัน', '', { n:fits.length }), ul);
+  }
+  $('papers').replaceChildren(...['บัตรประชาชนและทะเบียนบ้าน', ...PAPERS[job]].map(x => el('li', x)));
+  chat($('borrow-ask'), 'สวัสดี ขอปรึกษาเรื่องไฟแนนซ์ อาชีพ: {x} งบซื้อรถประมาณ {n} บาท', { x:job, n:baht(buy) });
+}
+$('borrow').addEventListener('input', borrow);
+borrow();
 
 /* จุดเช็กรอบคัน */
 const tips = [...$('tips').children];

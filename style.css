@@ -189,6 +189,23 @@ input[type=range]{width:100%;height:36px;margin-bottom:14px;accent-color:var(--r
 .result .note{color:#C4C4C4}
 dd{font-weight:500;margin:0}
 .note{font-size:.9375rem;line-height:1.6;margin-top:14px;color:var(--soft)}
+.borrow{border-top:1px solid var(--line)}
+.borrow .wrap{align-items:start}
+.borrow .terms{margin-bottom:20px}
+.borrow .terms label{padding-block:8px;height:auto;min-height:44px}
+.money{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:end;margin-bottom:22px}
+.money label{font-weight:500;line-height:1.45}
+.money input{display:block;width:100%;height:48px;margin-top:6px;padding:0 12px;border:1px solid #8C8C8C;border-radius:6px;font:inherit;font-weight:700;background:#fff;color:var(--ink)}
+.result .btn{margin-top:20px}
+#fits{border-top:1px solid #444;padding-top:12px}
+#fits:empty{display:none}
+#fits ul{list-style:none;padding:0;margin:4px 0 0}
+#fits li{display:flex;justify-content:space-between;gap:16px;padding-block:6px}
+#fits a{color:var(--yellow)}
+#fits span{white-space:nowrap}
+.borrow .papers{margin-top:48px}
+.papers ul{padding-inline-start:1.2em;margin-top:10px}
+.papers li{margin-block:8px}
 
 .check{background:var(--pale);padding-block:80px 88px}
 .lead{font-size:1.125rem;margin-top:8px}
@@ -266,6 +283,7 @@ footer :focus-visible{outline-color:#fff;box-shadow:none}
   .opts{flex-wrap:wrap;gap:20px 32px}
   .send{flex-direction:column;align-items:stretch}.msg{max-width:none}
   .stock,.docs,.loan,.check,.way{padding-block:56px}
+  .money{grid-template-columns:minmax(0,1fr)}
   .loan .wrap{gap:36px}.way .wrap{gap:28px}.way iframe{height:320px}
   .thumbs{display:flex;overflow-x:auto;padding:4px;margin:6px -20px 0;padding-inline:20px;scrollbar-width:none}.thumbs button{flex:0 0 84px}
   .info .price{font-size:2.125rem}
