@@ -389,7 +389,7 @@ function carPage(c) {
   return h;
 }
 
-const siteTitle = document.title;
+const siteTitle = document.title, siteAbout = document.querySelector('meta[name=description]').content;
 let place = 0;  // จำตำแหน่งที่เลื่อนค้างไว้ก่อนเปิดหน้ารถ
 document.addEventListener('click', e => {
   const l = e.target.closest('a[href^="#"]');
@@ -526,6 +526,10 @@ function show(n) {
 }
 show(0);
 
+/* ประสบการณ์และชื่อบริษัท */
+for (const e of document.querySelectorAll('[data-years]')) say(e, 'ประสบการณ์มากกว่า {n} ปี', { n:SHOP.years });
+say($('about-co'), 'ซื้อขายรถมือสองในสงขลา ดำเนินงานโดย {x}', { x:SHOP.company });
+
 /* ช่องทางติดต่อจาก shop.js */
 function contact(label, text, href) {
   if (!text) return;
@@ -539,6 +543,7 @@ contact('ไลน์', SHOP.line, 'https://line.me/R/ti/p/' + (SHOP.line[0] ===
 contact('อีเมล', SHOP.email, 'mailto:' + SHOP.email);
 contact('เวลาเปิด', SHOP.hours);
 contact('ที่อยู่', SHOP.address);
+contact('ชื่อบริษัท', SHOP.company);
 
 /* แผนที่ แสดงเมื่อใส่ location ใน shop.js แล้ว */
 let setMap = () => {};
@@ -566,6 +571,7 @@ function setLang(l) {
   setMap();
   const c = CARS.find(x => '#car-' + x.id === location.hash);
   document.title = c ? `${t(c.name)} | ${t('ชัยโรจน์ ยูสคาร์')}` : t(siteTitle);
+  document.querySelector('meta[name=description]').content = t(siteAbout);
 }
 for (const [v, name] of LANGS) {
   const o = document.createElement('option');

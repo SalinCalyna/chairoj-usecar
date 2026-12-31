@@ -13,6 +13,7 @@ const WORDS = {
   // ชื่อร้านและเมนู
   'ชัยโรจน์ ยูสคาร์': ['Chairoj UseCar', 'Chairoj UseCar', 'Chairoj UseCar', 'Chairoj UseCar'],
   'ชัยโรจน์ ยูสคาร์ รถมือสองสงขลา': ['Chairoj UseCar, kereta terpakai di Songkhla', 'Chairoj UseCar, used cars in Songkhla', 'Chairoj UseCar 宋卡二手车', 'Chairoj UseCar، كريتا ترڤاكاي دسيڠڬورا'],
+  'ชัยโรจน์ ยูสคาร์ รับซื้อ ขาย แลกเปลี่ยนรถยนต์มือสอง ต.เกาะแต้ว อ.เมือง จ.สงขลา โทร 062-243-8965': ['Chairoj UseCar membeli, menjual dan menukar kereta terpakai di Ko Taeo, Mueang Songkhla, Thailand. Telefon +66 62 243 8965', 'Chairoj UseCar buys, sells and exchanges used cars in Ko Taeo, Mueang Songkhla, Thailand. Call +66 62 243 8965', 'Chairoj UseCar 位于泰国宋卡府，收购、出售和置换二手车。电话 +66 62 243 8965', 'Chairoj UseCar بلي، جوال دان توكر كريتا ترڤاكاي د سيڠڬورا، تايلند. تليفون +66 62 243 8965'],
   'ชัยโรจน์ ยูสคาร์ หน้าแรก': ['Chairoj UseCar, laman utama', 'Chairoj UseCar home page', 'Chairoj UseCar 首页', 'Chairoj UseCar، لامن اوتام'],
   'ข้ามไปเนื้อหา': ['Langkau ke kandungan', 'Skip to content', '跳到正文', 'لڠكاو ك كندوڠن'],
   'ภาษา': ['Bahasa', 'Language', '语言', 'بهاس'],
@@ -195,6 +196,10 @@ const WORDS = {
   'ส่งข้อความนี้ทาง Messenger': ['Hantar mesej ini di Messenger', 'Send this on Messenger', '通过 Messenger 发送', 'هنتر ڤسنن اين د Messenger'],
 
   // หน้าแรก
+  'ประสบการณ์มากกว่า {n} ปี': ['Lebih {n} tahun pengalaman', 'More than {n} years of experience', '超过 {n} 年经验', 'لبيه {n} تاهون ڤڠالمن'],
+  'ซื้อขายรถมือสองในสงขลา ดำเนินงานโดย {x}': ['Jual beli kereta terpakai di Songkhla, dikendalikan oleh {x}', 'Buying and selling used cars in Songkhla, operated by {x}', '在宋卡府从事二手车买卖，由 {x} 经营', 'جوال بلي كريتا ترڤاكاي د سيڠڬورا، دكنداليكن اوليه {x}\u200e'],
+  'ชื่อบริษัท': ['Nama syarikat', 'Company', '公司名称', 'نام شريكت'],
+  'บริษัท ชัยโรจน์ ยูสด์คาร์ จำกัด': ['Chaiyarot Usedcar Co., Ltd.', 'Chaiyarot Usedcar Co., Ltd.', 'Chaiyarot Usedcar Co., Ltd.', 'Chaiyarot Usedcar Co., Ltd.'],
   'ขอบคุณลูกค้าของเรา': ['Terima kasih kepada pelanggan kami', 'Thank you to our customers', '感谢我们的客户', 'تريما كاسيه كڤد ڤلڠݢن كامي'],
   'ส่งมอบรถถึงบ้าน': ['Dihantar ke rumah', 'Delivered to your home', '送车上门', 'دهنتر كرومه'],
   'ปิดการขายเงินสด': ['Jualan tunai', 'Cash sale', '现金成交', 'جوالن توناي'],

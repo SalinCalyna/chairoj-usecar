@@ -6,9 +6,13 @@ https://salincalyna.github.io/chairoj-usecar/
 - แผนที่ใช้ช่อง `location` ของ `shop.js` ใส่พิกัดจะแม่นกว่าใส่ที่อยู่
 - รูปรถให้อัปโหลดไว้ในโฟลเดอร์ `cars/`
 - วิดีโอเพิ่มได้ที่ `VIDEOS` ใน `shop.js`
-- ฟอนต์ Anuphan และ Noto Sans Arabic ใช้สัญญาอนุญาต SIL Open Font License
+- ฟอนต์ Anuphan Kanit และ Noto Sans Arabic ใช้สัญญาอนุญาต SIL Open Font License
 - รถแต่ละคันมีลิงก์ของตัวเอง เช่น `#car-yaris-2015` ส่งให้ลูกค้าได้
 
 ## ภาษา
 
 เว็บมี 5 ภาษา คำแปลอยู่ใน `lang.js` ลิงก์ตรงของแต่ละภาษาใช้ `?lang=ms` `?lang=en` `?lang=zh-Hans` `?lang=ms-Arab` ข้อความใหม่ที่ยังไม่มีคำแปลจะแสดงเป็นภาษาไทย
+
+## ให้ Google ค้นเจอ
+
+หน้ารถใน `car/` และ `sitemap.xml` สร้างจาก `shop.js` หลังเพิ่มหรือแก้รถให้รัน `node tools/pages.js` แล้วอัปโหลดไฟล์ที่เปลี่ยน
