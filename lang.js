@@ -12,8 +12,8 @@ const LANGS = [
 const WORDS = {
   // ชื่อร้านและเมนู
   'ชัยโรจน์ ยูสคาร์': ['Chairoj UseCar', 'Chairoj UseCar', 'Chairoj UseCar', 'Chairoj UseCar'],
-  'ชัยโรจน์ ยูสคาร์ รถมือสองสงขลา': ['Chairoj UseCar, kereta terpakai di Songkhla', 'Chairoj UseCar, used cars in Songkhla', 'Chairoj UseCar 宋卡二手车', 'Chairoj UseCar، كريتا ترڤاكاي دسيڠڬورا'],
-  'ชัยโรจน์ ยูสคาร์ รับซื้อ ขาย แลกเปลี่ยนรถยนต์มือสอง ต.เกาะแต้ว อ.เมือง จ.สงขลา โทร 062-243-8965': ['Chairoj UseCar membeli, menjual dan menukar kereta terpakai di Ko Taeo, Mueang Songkhla, Thailand. Telefon +66 62 243 8965', 'Chairoj UseCar buys, sells and exchanges used cars in Ko Taeo, Mueang Songkhla, Thailand. Call +66 62 243 8965', 'Chairoj UseCar 位于泰国宋卡府，收购、出售和置换二手车。电话 +66 62 243 8965', 'Chairoj UseCar بلي، جوال دان توكر كريتا ترڤاكاي د سيڠڬورا، تايلند. تليفون +66 62 243 8965'],
+  'ชัยโรจน์ ยูสคาร์ รถยนต์และมอเตอร์ไซค์มือสอง สงขลา': ['Chairoj UseCar, kereta dan motosikal terpakai di Songkhla', 'Chairoj UseCar, used cars and motorcycles in Songkhla', 'Chairoj UseCar 宋卡二手汽车与摩托车', 'Chairoj UseCar، كريتا دان موتوسيكل ترڤاكاي دسيڠڬورا'],
+  'ชัยโรจน์ ยูสคาร์ รับซื้อ ขาย แลกเปลี่ยนรถยนต์และจักรยานยนต์มือสอง ต.เกาะแต้ว อ.เมือง จ.สงขลา โทร 062-243-8965': ['Chairoj UseCar membeli, menjual dan menukar kereta dan motosikal terpakai di Ko Taeo, Mueang Songkhla, Thailand. Telefon +66 62 243 8965', 'Chairoj UseCar buys, sells and exchanges used cars and motorcycles in Ko Taeo, Mueang Songkhla, Thailand. Call +66 62 243 8965', 'Chairoj UseCar 位于泰国宋卡府，收购、出售和置换二手汽车与摩托车。电话 +66 62 243 8965', 'Chairoj UseCar بلي، جوال دان توكر كريتا دان موتوسيكل ترڤاكاي د سيڠڬورا، تايلند. تليفون +66 62 243 8965'],
   'ชัยโรจน์ ยูสคาร์ หน้าแรก': ['Chairoj UseCar, laman utama', 'Chairoj UseCar home page', 'Chairoj UseCar 首页', 'Chairoj UseCar، لامن اوتام'],
   'ข้ามไปเนื้อหา': ['Langkau ke kandungan', 'Skip to content', '跳到正文', 'لڠكاو ك كندوڠن'],
   'ภาษา': ['Bahasa', 'Language', '语言', 'بهاس'],
@@ -21,6 +21,8 @@ const WORDS = {
   'เมนูหลัก': ['Menu utama', 'Main menu', '主菜单', 'مينو اوتام'],
   'รถที่มีตอนนี้': ['Stok kereta', 'Cars for sale', '在售车辆', 'كريتا اونتوق دجوال'],
   'คำนวณค่างวด': ['Kira ansuran', 'Loan calculator', '计算月供', 'كيرا انسورن'],
+  'ความรู้เรื่องรถ': ['Panduan kereta', 'Car guide', '用车指南', 'ڤندوان كريتا'],
+  'อ่านวิธีเลือก เช็ก และดูแลรถแบบละเอียด': ['Panduan penuh memilih, menyemak dan menjaga kereta', 'Full guide to choosing, checking and caring for a car', '阅读选车、验车与保养完整指南', 'ڤندوان ڤنوه ممليه، مڽمق دان منجاݢ كريتا'],
   'เช็กก่อนซื้อ': ['Panduan beli', 'Buying checklist', '购车检查', 'سمق سبلوم بلي'],
   'เอกสาร': ['Dokumen', 'Documents', '所需文件', 'دوكومن'],
   'ทางมาร้าน': ['Lokasi', 'Find us', '门店位置', 'تمڤت كداي'],
@@ -33,8 +35,9 @@ const WORDS = {
   'ส่งข้อความ': ['Hantar mesej', 'Message us', '发消息', 'هنتر ڤسنن'],
 
   // หน้าปกและบริการ
-  'รับซื้อ ขาย แลกเปลี่ยนรถยนต์มือสอง': ['Beli, jual dan tukar kereta terpakai', 'We buy, sell and exchange used cars', '二手车收购、销售与置换', 'بلي، جوال دان توكر كريتا ترڤاكاي'],
+  'รับซื้อ ขาย แลกเปลี่ยนรถยนต์และจักรยานยนต์มือสอง': ['Beli, jual dan tukar kereta dan motosikal terpakai', 'We buy, sell and exchange used cars and motorcycles', '二手汽车与摩托车收购、销售与置换', 'بلي، جوال دان توكر كريتا دان موتوسيكل ترڤاكاي'],
   'ต.เกาะแต้ว อ.เมือง จ.สงขลา': ['Ko Taeo, Mueang Songkhla, Thailand', 'Ko Taeo, Mueang Songkhla, Thailand', '泰国宋卡府直辖县 Ko Taeo', 'كو تايو، مواڠ، سيڠڬورا'],
+  'รถยนต์และจักรยานยนต์มือสอง สงขลา': ['Kereta dan motosikal terpakai di Songkhla', 'Used cars and motorcycles in Songkhla', '泰国宋卡 二手汽车与摩托车', 'كريتا دان موتوسيكل ترڤاكاي دسيڠڬورا'],
   'เลือกดูรถ': ['Lihat kereta', 'Browse cars', '浏览车辆', 'ليهت كريتا'],
   'แนะนำ 100% จาก 6 รีวิวบน Facebook': ['100% mengesyorkan, 6 ulasan di Facebook', '100% recommend, 6 reviews on Facebook', 'Facebook 6 条评价，100% 推荐', '100% مڽوكوڠ، 6 اولسن د Facebook'],
   'เจ้าของร้านยืนหน้าเต็นท์รถชัยโรจน์ ยูสคาร์ หลังคาสีเหลืองดำ มีรถจอดเรียงอยู่ด้านหลัง': ['Pemilik kedai berdiri di hadapan Chairoj UseCar, bumbung kuning hitam dengan deretan kereta di belakang', 'The owner in front of Chairoj UseCar, a yellow and black roof with rows of cars behind', '店主站在 Chairoj UseCar 门店前，黄黑色屋顶下停着一排车', 'توان كداي برديري دهادڤن Chairoj UseCar'],
@@ -47,6 +50,26 @@ const WORDS = {
   'ที่ร้านรับเช็กสภาพรถทั่วไปด้วย': ['Kedai kami juga menerima semakan am keadaan kereta', 'We also do general car checks', '本店也提供常规车况检查', 'كداي كامي جوݢ منريما سمقن عام كأداءن كريتا'],
   'สอบถามเรื่องเช็กสภาพรถ': ['Tanya tentang semakan kereta', 'Ask about a car check', '咨询车况检查', 'تاڽ تنتڠ سمقن كريتا'],
   'สวัสดี ขอสอบถามเรื่อง{x}': ['Salam, saya ingin bertanya tentang: {x}', 'Hello, I would like to ask about: {x}', '您好，我想咨询：{x}', 'السلام عليكم، ساي هندق برتاڽ تنتڠ: {x}'],
+
+  // จักรยานยนต์และงานทะเบียน
+  'ที่ร้านขายจักรยานยนต์มือสองด้วย': ['Kami juga menjual motosikal terpakai', 'We also sell used motorcycles', '本店也出售二手摩托车', 'كامي جوݢ منجوال موتوسيكل ترڤاكاي'],
+  'สอบถามรุ่นและราคาที่มีตอนนี้กับร้านได้เลย คันที่ขายเป็นคนละส่วนกับมอเตอร์ไซค์ของแถมในโปรโมชั่น': ['Tanya kedai tentang model dan harga yang ada sekarang. Motosikal yang dijual berasingan daripada hadiah motosikal dalam promosi.', 'Ask us which models and prices are available now. Motorcycles for sale are separate from the free motorcycle in the promotion.', '现有车型和价格请直接咨询门店。在售摩托车与促销活动中赠送的摩托车是两回事。', 'تاڽ كداي تنتڠ موديل دان هرݢ يڠ اد سكارڠ. موتوسيكل يڠ دجوال براسيڠن دري هديه موتوسيكل دالم ڤروموسي.'],
+  'สอบถามจักรยานยนต์ที่มี': ['Tanya motosikal yang ada', 'Ask about motorcycles', '咨询在售摩托车', 'تاڽ موتوسيكل يڠ اد'],
+  'จักรยานยนต์มือสองที่มีขายตอนนี้': ['motosikal terpakai yang dijual sekarang', 'used motorcycles for sale now', '目前在售的二手摩托车', 'موتوسيكل ترڤاكاي يڠ دجوال سكارڠ'],
+  'งานทะเบียนรถ': ['Urusan pendaftaran', 'Registration services', '车辆登记代办', 'اوروسن ڤندفترن'],
+  'งานทะเบียนรถ ร้านช่วยดำเนินการให้': ['Urusan pendaftaran kenderaan, kami bantu uruskan', 'Vehicle registration, handled for you', '车辆登记手续，本店代办', 'اوروسن ڤندفترن كندراءن، كامي بنتو اوروسكن'],
+  'ทำทุกอย่างให้เป็นเรื่องง่าย': ['Kami jadikan semuanya mudah', 'We make everything simple', '让一切变得简单', 'كامي جاديكن سمواڽ موده'],
+  'ต่อทะเบียนรถ': ['Pembaharuan cukai jalan', 'Road tax renewal', '车辆年税续缴', 'ڤمباهاروان چوكاي جالن'],
+  'พ.ร.บ.': ['Insurans wajib (Por Ror Bor)', 'Compulsory insurance (Por Ror Bor)', '强制保险（Por Ror Bor）', 'اينسورنس واجب (Por Ror Bor)'],
+  'แจ้งระงับและจดทะเบียนใหม่ เมื่อภาษีขาดนาน': ['Notis penggantungan dan pendaftaran semula apabila cukai lama tertunggak', 'Suspension notice and re-registration after long-unpaid tax', '长期欠税车辆的停用申报与重新登记', 'نوتيس ڤڠݢنتوڠن دان ڤندفترن سمولا اڤابيلا چوكاي لام ترتوڠݢق'],
+  'โอนย้าย': ['Pindah milik dan pindah wilayah', 'Transfers of owner or province', '过户与转籍', 'ڤينده ميليق دان ڤينده ولايه'],
+  'เปลี่ยนสี': ['Tukar warna', 'Change of colour', '变更车身颜色', 'توكر ورنا'],
+  'เปลี่ยนเครื่องยนต์': ['Tukar enjin', 'Change of engine', '更换发动机登记', 'توكر اينجين'],
+  'เปลี่ยนชื่อ เปลี่ยนสกุล': ['Tukar nama atau nama keluarga', 'Change of first name or surname', '变更姓名', 'توكر نام اتاو نام كلوارݢ'],
+  'ภาษีขาดนาน ยังมีทางแก้': ['Cukai lama tertunggak masih boleh diurus', 'Long-unpaid tax can still be sorted out', '长期欠税仍可处理', 'چوكاي لام ترتوڠݢق ماسيه بوليه داوروس'],
+  'รถที่ค้างภาษีติดต่อกันครบ 3 ปี ทะเบียนจะถูกระงับ ต้องจัดการกับขนส่งก่อนนำกลับมาใช้บนถนน ร้านเคยช่วยลูกค้าที่ภาษีขาดมา 9 ปี ทั้งแจ้งระงับและจดทะเบียนใหม่': ['Di Thailand, pendaftaran digantung jika cukai tertunggak 3 tahun berturut-turut, dan perlu diselesaikan dengan Pejabat Pengangkutan Darat sebelum kenderaan digunakan semula. Kami pernah membantu pelanggan yang cukainya tertunggak 9 tahun, daripada notis penggantungan hingga pendaftaran semula.', 'In Thailand, registration is suspended once tax is unpaid for 3 years in a row, and must be settled with the Land Transport Office before the vehicle returns to the road. We have helped a customer whose tax had lapsed for 9 years, from the suspension notice to re-registration.', '在泰国，连续三年欠缴车辆税，登记将被暂停，须先到陆路运输办公室处理才能重新上路。本店曾协助一位欠税九年的客户完成停用申报和重新登记。', 'د تايلند، ڤندفترن دݢنتوڠ جك چوكاي ترتوڠݢق 3 تاهون برتوروت-توروت، دان ڤرلو دسلسايكن دڠن ڤجابت ڤڠڠكوتن دارت سبلوم كندراءن دڬوناكن سمولا. كامي ڤرنه ممبنتو ڤلڠݢن يڠ چوكايڽ ترتوڠݢق 9 تاهون، دري نوتيس ڤڠݢنتوڠن هيڠݢ ڤندفترن سمولا.'],
+  'ค่าใช้จ่ายและเอกสารต่างกันในแต่ละคัน ส่งข้อมูลรถมาถามร้านก่อนได้': ['Kos dan dokumen berbeza bagi setiap kenderaan. Hantar butiran kenderaan dan tanya kami dahulu.', 'Costs and documents differ for each vehicle. Send us the details and ask first.', '每辆车的费用和所需文件不同，可先把车辆信息发给门店咨询。', 'كوس دان دوكومن بربيزا باݢي ستياڤ كندراءن. هنتر بوتيرن كندراءن دان تاڽ كامي دهولو.'],
+  'สอบถามงานทะเบียน': ['Tanya urusan pendaftaran', 'Ask about registration', '咨询登记业务', 'تاڽ اوروسن ڤندفترن'],
 
   // โปรโมชั่น
   'โปรส่งท้ายปีเก่า\nต้อนรับปีใหม่': ['Promosi akhir tahun dan Tahun Baharu', 'Year-end and New Year offer', '岁末迎新优惠', 'ڤروموسي اخير تاهون دان تاهون بارو'],
@@ -199,7 +222,7 @@ const WORDS = {
 
   // หน้าแรก
   'ประสบการณ์มากกว่า {n} ปี': ['Lebih {n} tahun pengalaman', 'More than {n} years of experience', '超过 {n} 年经验', 'لبيه {n} تاهون ڤڠالمن'],
-  'ซื้อขายรถมือสองในสงขลา ดำเนินงานโดย {x}': ['Jual beli kereta terpakai di Songkhla, dikendalikan oleh {x}', 'Buying and selling used cars in Songkhla, operated by {x}', '在宋卡府从事二手车买卖，由 {x} 经营', 'جوال بلي كريتا ترڤاكاي د سيڠڬورا، دكنداليكن اوليه {x}\u200e'],
+  'ซื้อขายรถยนต์และจักรยานยนต์มือสองในสงขลา ดำเนินงานโดย {x}': ['Jual beli kereta dan motosikal terpakai di Songkhla, dikendalikan oleh {x}', 'Buying and selling used cars and motorcycles in Songkhla, operated by {x}', '在宋卡府从事二手汽车与摩托车买卖，由 {x} 经营', 'جوال بلي كريتا دان موتوسيكل ترڤاكاي د سيڠڬورا، دكنداليكن اوليه {x}\u200e'],
   'ชื่อบริษัท': ['Nama syarikat', 'Company', '公司名称', 'نام شريكت'],
   'บริษัท ชัยโรจน์ ยูสด์คาร์ จำกัด': ['Chaiyarot Usedcar Co., Ltd.', 'Chaiyarot Usedcar Co., Ltd.', 'Chaiyarot Usedcar Co., Ltd.', 'Chaiyarot Usedcar Co., Ltd.'],
   'ขอบคุณลูกค้าของเรา': ['Terima kasih kepada pelanggan kami', 'Thank you to our customers', '感谢我们的客户', 'تريما كاسيه كڤد ڤلڠݢن كامي'],

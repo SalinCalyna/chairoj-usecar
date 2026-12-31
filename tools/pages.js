@@ -13,7 +13,7 @@ const full = c => `${c.name} ${year(c)}`;
 const intl = '+66' + num(SHOP.phone);
 const cars = CARS.filter(c => !c.sold);
 const logo = fs.readFileSync(at('index.html'), 'utf8').match(/<svg width="0"[\s\S]*?<\/svg>/)[0];
-const dealer = { '@type':'AutoDealer', '@id':URL + '#shop', name:NAME, alternateName:['Chairoj UseCar', 'ชัยโรจน์ ยูสคาร์ สงขลา'], url:URL, image:URL + 'og.jpg', telephone:intl, email:SHOP.email, legalName:SHOP.company,
+const dealer = { '@type':['AutoDealer', 'MotorcycleDealer'], '@id':URL + '#shop', name:NAME, alternateName:['Chairoj UseCar', 'ชัยโรจน์ ยูสคาร์ สงขลา'], url:URL, image:URL + 'og.jpg', telephone:intl, email:SHOP.email, legalName:SHOP.company,
   address:{ '@type':'PostalAddress', streetAddress:'137/10 หมู่ 5 ตำบลเกาะแต้ว', addressLocality:'เมืองสงขลา', addressRegion:'สงขลา', postalCode:'90000', addressCountry:'TH' },
   sameAs:['https://www.facebook.com/ChairojUseCar'] };
 
@@ -93,7 +93,7 @@ fs.mkdirSync(at('car'));
 for (const c of cars) fs.writeFileSync(at(`car/${c.id}.html`), page(c));
 
 const day = new Date().toISOString().slice(0, 10);
-const urls = ['', ...['ms', 'en', 'zh-Hans', 'ms-Arab'].map(l => '?lang=' + l), ...cars.map(c => `car/${c.id}.html`)];
+const urls = ['', ...['ms', 'en', 'zh-Hans', 'ms-Arab'].map(l => '?lang=' + l), 'guide.html', ...['ms', 'en', 'zh-Hans', 'ms-Arab'].map(l => 'guide.html?lang=' + l), ...cars.map(c => `car/${c.id}.html`)];
 fs.writeFileSync(at('sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(u => `<url><loc>${URL}${u}</loc><lastmod>${day}</lastmod></url>`).join('\n')}
@@ -104,7 +104,8 @@ let h = fs.readFileSync(at('index.html'), 'utf8');
 const put = (name, s) => { const re = new RegExp(`(<!-- ${name} -->)[\\s\\S]*?(<!-- /${name} -->)`); if (!re.test(h)) throw Error(name); h = h.replace(re, (_, a, b) => `${a}\n${s}\n${b}`); };
 put('shop-data', ld({ '@context':'https://schema.org', ...dealer }));
 put('car-links', `<ul class="more">${cars.map(c => `<li><a href="car/${c.id}.html">${esc(full(c))} ${cost(c)}</a></li>`).join('')}</ul>`);
-const stamp = s => s.replace(/(href|src)="(\.\.\/)?((?:style\.css|shop\.js|lang\.js|app\.js|cover\.jpg|owner\.webp))(\?v=\w+)?"/g, (_, a, u, f) => `${a}="${u || ''}${f}?v=${require('crypto').createHash('md5').update(fs.readFileSync(at(f))).digest('hex').slice(0, 8)}"`);
+const stamp = s => s.replace(/(href|src|srcset)="(\.\.\/)?((?:style\.css|shop\.js|lang\.js|core\.js|app\.js|guide\.css|guide-lang\.js|guide\.js|shopfront\.webp|shopfront-m\.webp|owner\.webp))(\?v=\w+)?"/g, (_, a, u, f) => `${a}="${u || ''}${f}?v=${require('crypto').createHash('md5').update(fs.readFileSync(at(f))).digest('hex').slice(0, 8)}"`);
 fs.writeFileSync(at('index.html'), stamp(h));
+fs.writeFileSync(at('guide.html'), stamp(fs.readFileSync(at('guide.html'), 'utf8')));
 for (const c of cars) { const f = at(`car/${c.id}.html`); fs.writeFileSync(f, stamp(fs.readFileSync(f, 'utf8'))); }
 console.log(cars.length, 'cars');

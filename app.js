@@ -1,41 +1,3 @@
-const $ = id => document.getElementById(id);
-const baht = n => Math.round(n).toLocaleString('en-US');
-const el = (tag, text, cls, vars) => { const e = document.createElement(tag); if (text) say(e, text, vars); if (cls) e.className = cls; return e; };
-
-/* ภาษา: ทุกข้อความเขียนเป็นภาษาไทย แล้วแปลจากตาราง WORDS ใน lang.js */
-let lang = 'th';
-const memo = new WeakMap();  // จำข้อความไทยต้นฉบับของแต่ละจุดไว้ เพื่อสลับภาษากลับไปมาได้
-const word = (s, l) => {
-  if (l === 'th') return s;
-  if (/^0\d\d-\d{3}-\d{4}$/.test(s)) return '\u2066' + s.replace(/^0/, '+66 ').replace(/-/g, ' ') + '\u2069';
-  const row = WORDS[s];
-  return (row && row[LANGS.findIndex(x => x[0] === l) - 1]) || s;
-};
-const t = (s, vars = {}, l = lang) => word(s, l).replace(/\{(\w)\}/g, (m, k) => word(String(vars[k]), l));
-function keep(obj, name, s, vars) {
-  if (!memo.has(obj)) memo.set(obj, {});
-  memo.get(obj)[name] = [s, vars];
-  if (name === 'text') obj.data = t(s, vars); else obj.setAttribute(name, t(s, vars));
-}
-function say(e, s, vars) { const n = document.createTextNode(''); e.replaceChildren(n); keep(n, 'text', String(s), vars); }
-/* ลิงก์ Messenger พร้อมข้อความ ภาษาอื่นจะมีภาษาไทยต่อท้ายให้ร้านอ่าน */
-const both = (s, vars) => lang === 'th' ? t(s, vars) : t(s, vars) + '\n' + t(s, vars, 'th');
-const chats = new Map();
-function chat(a, s, vars) { if (s) chats.set(a, [s, vars]); else chats.delete(a); a.href = 'https://m.me/ChairojUseCar' + (s ? '?text=' + encodeURIComponent(both(s, vars)) : ''); }
-function translate(root) {
-  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-  while (w.nextNode()) {
-    const n = w.currentNode, old = memo.get(n);
-    if (old) keep(n, 'text', ...old.text);
-    else if (/[ก-๙]/.test(n.data) && !n.parentElement.closest('script,#lang')) keep(n, 'text', n.data.trim());
-  }
-  for (const e of root.querySelectorAll('[aria-label],[alt],[title]')) for (const k of ['aria-label', 'alt', 'title']) {
-    const old = memo.get(e);
-    if (old && old[k]) keep(e, k, ...old[k]);
-    else if (/[ก-๙]/.test(e.getAttribute(k) || '')) keep(e, k, e.getAttribute(k));
-  }
-}
-
 /* เลือกแบบรถ */
 const TYPES = ['SUV', 'รถเก๋ง', 'แฮทช์แบ็ก', 'รถเล็ก', 'ครอสโอเวอร์', 'PPV', 'กระบะ 4 ประตู', 'กระบะตอนเดียว', 'MPV', 'รถตู้'];
 const COLORS = { ขาว:'#FFFFFF', ดำ:'#1F2327', เงิน:'#C6CBD0', แดง:'#C40011', เหลือง:'#FFC42E' };
@@ -81,6 +43,7 @@ const ICONS = [
   'M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4',
   'M5 3h10l4 4v14H5zM9 15l6-6M9.5 9.5h.01M14.5 14.5h.01',
   'M9 4H5v17h14V4h-4M9 2.5h6v3H9zM8.5 13.5l2.5 2.5 4.5-5',
+  'M3 6h18v12H3zM6.5 10h4M6.5 14h4M14 10h3.5M14 14h3.5',
 ];
 for (const [i, x] of SERVICES.entries()) {
   const li = el('li'), a = el('a');
@@ -92,6 +55,8 @@ for (const [i, x] of SERVICES.entries()) {
   $('services').append(li);
 }
 
+chat($('moto-ask'), 'สวัสดี ขอสอบถามเรื่อง{x}', { x:'จักรยานยนต์มือสองที่มีขายตอนนี้' });
+chat($('registry-ask'), 'สวัสดี ขอสอบถามเรื่อง{x}', { x:'งานทะเบียนรถ' });
 chat($('check-ask'), 'สวัสดี ขอสอบถามเรื่อง{x}', { x:'เช็กสภาพรถทั่วไป' });
 
 /* โปรโมชั่น */
@@ -528,7 +493,7 @@ show(0);
 
 /* ประสบการณ์และชื่อบริษัท */
 for (const e of document.querySelectorAll('[data-years]')) say(e, 'ประสบการณ์มากกว่า {n} ปี', { n:SHOP.years });
-say($('about-co'), 'ซื้อขายรถมือสองในสงขลา ดำเนินงานโดย {x}', { x:SHOP.company });
+say($('about-co'), 'ซื้อขายรถยนต์และจักรยานยนต์มือสองในสงขลา ดำเนินงานโดย {x}', { x:SHOP.company });
 
 /* ช่องทางติดต่อจาก shop.js */
 function contact(label, text, href) {
@@ -566,6 +531,7 @@ function setLang(l) {
   document.documentElement.dir = lang === 'ms-Arab' ? 'rtl' : 'ltr';
   $('lang').value = lang;
   translate(document.body);
+  pages();
   for (const [a, m] of chats) chat(a, ...m);
   pick();
   setMap();
