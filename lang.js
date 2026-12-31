@@ -196,7 +196,6 @@ const WORDS = {
   'ไม่เกิน {n} บาท': ['Hingga {n} baht', 'Up to {n} baht', '{n} 泰铢以内', 'هيڠݢ {n} باهت'],
   'ทุกราคา': ['Semua harga', 'All prices', '所有价格', 'سموا هرݢ'],
   'ราคา': ['Harga', 'Price', '价格', 'هرݢ'],
-  'รถแนะนำ': ['Kereta pilihan', 'Featured cars', '推荐车辆', 'كريتا ڤيليهن'],
   'ไม่มีรถตรงเงื่อนไขนี้ ลองเพิ่มงบหรือเลือกแบบอื่น': ['Tiada kereta yang sepadan. Cuba naikkan bajet atau pilih jenis lain.', 'No cars match. Try a higher budget or another type.', '没有符合条件的车辆，请提高预算或选择其他车型。', 'تياد كريتا يڠ سڤادن. چوبا نايقكن بجيت اتاو ڤيليه جنيس لاين.'],
   'คิดจากรายได้': ['Ikut pendapatan', 'From your income', '按收入计算', 'ايكوت ڤنداڤتن'],
   'คิดจากราคารถ': ['Ikut harga kereta', 'From the car price', '按车价计算', 'ايكوت هرݢ كريتا'],

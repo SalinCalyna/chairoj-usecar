@@ -308,7 +308,7 @@ const CARS = [
     registered: '',
     km: '180,000',
     warranty: '',
-    sold: false,
+    sold: true,     // รูปส่งมอบให้ลูกค้าแล้ว ทะเบียน 8881
     photos: ['cars/jazz-rear.jpg', 'cars/jazz-front.jpg', 'cars/jazz-cabin.jpg'],
   },
   {

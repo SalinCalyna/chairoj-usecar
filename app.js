@@ -130,8 +130,7 @@ if (CARS.length) {
     li.append(pic, el('h3', c.name),
       specs([c.model ? ['ปี {n}', c.model] : ['จดทะเบียน {n}', c.registered], ['{n} กม.', c.km], ['เกียร์{x}', c.gear], ['{x}', c.engine]]));
     const buy = el('div', '', 'buy');
-    li.insertBefore(priceEl('p', c, 'price tag'), pic.nextSibling);
-    buy.append(go);
+    buy.append(priceEl('p', c, 'price'), go);
     li.append(buy);
     li.dataset.promo = PROMO.show && c.promo && !c.sold ? 1 : '';
     li.dataset.type = c.type || '';
@@ -207,31 +206,6 @@ if (CARS.length) {
     more.prepend(all);
   }
   $('stock').replaceChildren(bar, none, ul, more);
-}
-
-/* รถแนะนำ: รถที่มีรูปจริงมากที่สุด 5 คันแรกตามลำดับใน shop.js */
-const stars = CARS.filter(c => !c.sold && c.price && c.photos.length > 10).slice(0, 5);
-function star(i) {
-  const c = stars[i], pic = link('', '#car-' + c.id, 'shot'), side = el('div', '', 'side');
-  pic.append(photo(c.photos[0], c.name));
-  side.append(el('h3', c.name), priceEl('p', c, 'price'),
-    specs([['ปี {n}', c.model], ['{n} กม.', c.km], ['เกียร์{x}', c.gear]]));
-  if (PROMO.show && c.promo) side.append(el('p', 'แถมมอเตอร์ไซค์', 'gift'));
-  side.append(link('ดูรถคันนี้', '#car-' + c.id, 'btn yellow'));
-  $('stage').replaceChildren(pic, side);
-  [...$('pickers').children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
-}
-if (stars.length > 1) {
-  stars.forEach((c, i) => {
-    const b = el('button'), im = photo(c.photos[0], '');
-    b.type = 'button';
-    im.loading = 'lazy';
-    b.append(im, el('span', c.name));
-    b.addEventListener('click', () => star(i));
-    $('pickers').append(b);
-  });
-  star(0);
-  $('star').hidden = false;
 }
 
 /* แท็บคำนวณไฟแนนซ์ */
