@@ -45,12 +45,20 @@ const WORDS = {
   'สวัสดี ขอสอบถามเรื่อง{x}': ['Salam, saya ingin bertanya tentang: {x}', 'Hello, I would like to ask about: {x}', '您好，我想咨询：{x}', 'السلام عليكم، ساي هندق برتاڽ تنتڠ: {x}'],
 
   // โปรโมชั่น
-  'ซื้อรถยนต์ 1 คัน\nแถมมอเตอร์ไซค์ 1 คัน': ['Beli 1 kereta\npercuma 1 motosikal', 'Buy 1 car,\nget 1 motorcycle free', '买 1 辆汽车\n送 1 辆摩托车', 'بلي 1 كريتا\nڤرچوما 1 موتوسيكل'],
-  'โปรโมชั่นต้อนรับปีใหม่ รับมอเตอร์ไซค์พร้อมเล่มทะเบียน': ['Promosi Tahun Baru. Motosikal diberi bersama buku pendaftaran.', 'New Year promotion. The motorcycle comes with its registration book.', '新年优惠，摩托车附带登记证。', 'ڤروموسي تاهون بارو. موتوسيكل دبري برسام بوكو ڤندفترن.'],
-  'สอบถามรถที่ร่วมรายการและเงื่อนไขกับร้านก่อนจอง': ['Sila tanya kedai tentang kereta yang terlibat dan syaratnya sebelum menempah.', 'Please ask us which cars are included and the conditions before booking.', '预订前请向门店咨询参与车辆及条件。', 'سيلا تاڽ كداي تنتڠ كريتا يڠ ترليبت دان شرطڽ سبلوم منمڤه.'],
+  'โปรส่งท้ายปีเก่า ต้อนรับปีใหม่': ['Promosi akhir tahun dan Tahun Baharu', 'Year-end and New Year offer', '岁末迎新优惠', 'ڤروموسي اخير تاهون دان تاهون بارو'],
+  'ซื้อรถยนต์มือสองคันที่ร่วมรายการ เลือกรับโปรโมชั่นจากร้าน': ['Beli kereta terpakai yang terlibat dan pilih satu promosi daripada kedai.', 'Buy a participating used car and choose an offer from us.', '购买参与活动的二手车，可选择以下优惠。', 'بلي كريتا ترڤاكاي يڠ ترليبت، ڤيليه ڤروموسي دري كداي.'],
+  'มอเตอร์ไซค์ 1 คัน พร้อมเล่มทะเบียน': ['1 motosikal bersama buku pendaftaran', '1 motorcycle with its registration book', '摩托车 1 辆，附登记证', '1 موتوسيكل برسام بوكو ڤندفترن'],
+  'ทองคำหนัก 1 สลึง': ['Emas seberat 1 salueng (kira-kira 3.8 gram)', 'Gold weighing 1 salueng (about 3.8 grams)', '黄金 1 沙楞（约 3.8 克）', 'امس برت 1 سلوڠ (كيرا-كيرا 3.8 ݢرام)'],
+  'เงินช่วยเหลือสูงสุด 30,000 บาท': ['Bantuan kewangan hingga 30,000 baht', 'Up to 30,000 baht in financial help', '最高 30,000 泰铢补助', 'بنتوان واڠ هيڠݢ 30,000 باهت'],
+  'รถบางคันมีราคาพิเศษ': ['Sesetengah kereta ada harga istimewa', 'Special prices on some cars', '部分车辆享特价', 'ستڠه كريتا اد هرݢ خاص'],
+  'เฉพาะรถที่ร่วมรายการ ของแถมมีจำนวนจำกัด จนกว่าของแถมจะหมด สอบถามเงื่อนไขกับร้านก่อนจอง': ['Hanya untuk kereta yang terlibat, sementara hadiah masih ada. Sila tanya syarat kepada kedai sebelum menempah.', 'Participating cars only, while gifts last. Please ask us about the conditions before booking.', '仅限参与活动的车辆，赠品有限，送完即止。预订前请向门店咨询条件。', 'اونتوق كريتا يڠ ترليبت سهاج، سلاݢي هديه ماسيه اد. سيلا تاڽ شرط كڤد كداي سبلوم منمڤه.'],
+  'ดูรถที่ร่วมรายการ': ['Lihat kereta yang terlibat', 'See participating cars', '查看参与车辆', 'ليهت كريتا يڠ ترليبت'],
+  'ร่วมโปรปีใหม่': ['Promosi Tahun Baharu', 'New Year offer', '新年优惠', 'ڤروموسي تاهون بارو'],
+  'แถมมอเตอร์ไซค์': ['Percuma motosikal', 'Free motorcycle', '送摩托车', 'ڤرچوما موتوسيكل'],
+  'แถมมอเตอร์ไซค์ 1 คัน พร้อมเล่มทะเบียน จนกว่าของแถมจะหมด': ['Percuma 1 motosikal bersama buku pendaftaran, sementara hadiah masih ada', '1 free motorcycle with its registration book, while gifts last', '送摩托车 1 辆，附登记证，送完即止', 'ڤرچوما 1 موتوسيكل برسام بوكو ڤندفترن، سلاݢي هديه ماسيه اد'],
   'สอบถามโปรโมชั่น': ['Tanya tentang promosi', 'Ask about this offer', '咨询优惠', 'تاڽ تنتڠ ڤروموسي'],
-  'ดูโปสเตอร์โปรโมชั่นเต็ม': ['Lihat poster promosi penuh', 'View the full promotion poster', '查看完整优惠海报', 'ليهت ڤوستر ڤروموسي ڤنوه'],
-  'สวัสดี ขอสอบถามโปรโมชั่น ซื้อรถยนต์ 1 คัน แถมมอเตอร์ไซค์ 1 คัน': ['Salam, saya ingin bertanya tentang promosi beli 1 kereta percuma 1 motosikal', 'Hello, I would like to ask about the offer: buy 1 car, get 1 motorcycle free', '您好，我想咨询买 1 辆汽车送 1 辆摩托车的优惠', 'السلام عليكم، ساي هندق برتاڽ تنتڠ ڤروموسي بلي 1 كريتا ڤرچوما 1 موتوسيكل'],
+  'มอเตอร์ไซค์และรถกระบะในโปรโมชั่นปีใหม่': ['Motosikal dan pikap dalam promosi Tahun Baharu', 'A motorcycle and pickup in the New Year offer', '新年优惠中的摩托车和皮卡', 'موتوسيكل دان ڤيك اڤ دالم ڤروموسي تاهون بارو'],
+  'สวัสดี ขอสอบถามโปรโมชั่นปีใหม่': ['Salam, saya ingin bertanya tentang promosi Tahun Baharu', 'Hello, I would like to ask about the New Year offer', '您好，我想咨询新年优惠', 'السلام عليكم، ساي هندق برتاڽ تنتڠ ڤروموسي تاهون بارو'],
 
   // รายการรถ
   'ดูรูปและรายละเอียดรถแต่ละคันได้ที่เพจของร้าน': ['Lihat gambar dan butiran setiap kereta di halaman Facebook kami', 'See photos and details of each car on our Facebook page', '请在门店 Facebook 主页查看车辆照片和详情', 'ليهت ݢمبر دان بوتيرن ستياڤ كريتا دلامن Facebook كداي'],
@@ -94,6 +102,7 @@ const WORDS = {
   'เครื่องยนต์และเกียร์ 6 เดือน หรือ 10,000 กม.': ['Enjin dan kotak gear, 6 bulan atau 10,000 km', 'Engine and gearbox, 6 months or 10,000 km', '发动机和变速箱，6 个月或 10,000 公里', 'اينجين دان ݢير، 6 بولن اتاو 10,000 كيلوميتر'],
   'รถบ้าน มือเดียว': ['Kereta persendirian, seorang pemilik', 'Privately owned, one owner', '私家车，一任车主', 'كريتا سنديري، ساتو توان'],
   'ขับง่าย ห้องโดยสารกว้าง นั่งสบาย': ['Mudah dipandu, ruang dalam luas dan selesa', 'Easy to drive, with a roomy, comfortable cabin', '易于驾驶，车内宽敞舒适', 'سنڠ دباوا، دالم كريتا لواس دان سليسا'],
+  'อะไหล่หาง่าย ดูแลไม่ยุ่งยาก': ['Alat ganti mudah didapati, mudah dijaga', 'Parts are easy to find, simple to maintain', '配件易找，保养简单', 'الت ݢنتي موده دداڤت، موده دجاݢ'],
   'เบาะหนังสีดำ': ['Tempat duduk kulit hitam', 'Black leather seats', '黑色皮座椅', 'تمڤت دودوق كوليت هيتم'],
   'เครื่องเสียงเดิมจากโรงงาน': ['Sistem audio asal kilang', 'Original factory audio', '原厂音响', 'راديو اصل كيلڠ'],
   'แอร์เย็นฉ่ำ': ['Penghawa dingin sejuk', 'Cold air conditioning', '空调制冷好', 'ايركون سجوق'],

@@ -93,10 +93,10 @@ for (const [i, x] of SERVICES.entries()) {
 
 /* โปรโมชั่น */
 if (PROMO.show) {
-  for (const k of ['title', 'detail', 'terms']) say($('promo-' + k), PROMO[k]);
+  PROMO.gifts.forEach(x => $('promo-gifts').append(el('li', x)));
+  for (const k of ['title', 'detail', 'extra', 'terms']) say($('promo-' + k), PROMO[k]);
   $('promo-photo').src = PROMO.photo;
-  $('promo-poster').href = PROMO.poster;
-  chat($('promo-ask'), 'สวัสดี ขอสอบถามโปรโมชั่น ' + PROMO.title.replace('\n', ' '));
+  chat($('promo-ask'), 'สวัสดี ขอสอบถามโปรโมชั่นปีใหม่');
   $('promo').hidden = false;
 }
 
@@ -124,6 +124,7 @@ if (CARS.length) {
     pic.setAttribute('aria-hidden', 'true');
     pic.append(pics.length ? photo(pics[0], '') : el('div', 'ยังไม่มีรูป', 'ph'));
     if (pics.length > 1) pic.append(el('span', '{n} รูป', 'count', { n:pics.length }));
+    if (PROMO.show && c.promo && !c.sold) pic.append(el('span', 'แถมมอเตอร์ไซค์', 'gift'));
     const go = link('ดูรถคันนี้', '#car-' + c.id, 'btn dark');
     keep(go, 'aria-label', 'ดูรถคันนี้ {x}', { x:c.name });
     li.append(pic, el('h3', c.name),
@@ -131,6 +132,7 @@ if (CARS.length) {
     const buy = el('div', '', 'buy');
     buy.append(priceEl('p', c, 'price'), go);
     li.append(buy);
+    li.dataset.promo = PROMO.show && c.promo && !c.sold ? 1 : '';
     li.dataset.type = c.type || '';
     li.dataset.price = String(c.price || '').replace(/\D/g, '');
     li.dataset.year = c.model || c.registered || 0;
@@ -141,13 +143,13 @@ if (CARS.length) {
     const set = el('fieldset');
     set.append(el('legend', 'เลือกแบบรถ', 'sr'));
     const chips = el('div', '', 'chips');
-    for (const x of ['ทั้งหมด', ...types]) {
+    for (const x of ['ทั้งหมด', ...(CARS.some(c => c.promo && !c.sold) && PROMO.show ? ['ร่วมโปรปีใหม่'] : []), ...types]) {
       const l = radio('show', x, '', x === 'ทั้งหมด');
       l.append(el('span', x));
       chips.append(l);
     }
     chips.addEventListener('change', e => {
-      for (const li of ul.children) li.hidden = e.target.value !== 'ทั้งหมด' && li.dataset.type !== e.target.value;
+      for (const li of ul.children) li.hidden = e.target.value === 'ร่วมโปรปีใหม่' ? !li.dataset.promo : e.target.value !== 'ทั้งหมด' && li.dataset.type !== e.target.value;
     });
     set.append(chips);
     bar.append(set);
@@ -193,6 +195,8 @@ VIDEOS.forEach((v, i) => {
   $('clips').append(li);
 });
 $('videos').hidden = !VIDEOS.length;
+
+$('promo-cars').addEventListener('click', () => { const i = document.querySelector('[name=show][value="ร่วมโปรปีใหม่"]'); if (i && !i.checked) i.click(); });
 
 function gallery(c, start = 0, big = false) {
   const box = el('div', '', 'gallery'), n = c.photos.length;
@@ -273,6 +277,11 @@ function carPage(c) {
     const pl = el('ul', '', 'points');
     c.points.forEach(x => pl.append(el('li', x)));
     extra.append(el('h2', 'รายละเอียดจากร้าน'), pl);
+  }
+  if (PROMO.show && c.promo && !c.sold) {
+    const g = el('div', '', 'fin deal');
+    g.append(el('h2', 'ร่วมโปรปีใหม่'), el('p', 'แถมมอเตอร์ไซค์ 1 คัน พร้อมเล่มทะเบียน จนกว่าของแถมจะหมด'));
+    info.append(g);
   }
   if (c.finance && !c.sold) {
     const f = el('div', '', 'fin');

@@ -24,12 +24,14 @@ const SERVICES = ['รับซื้อรถมือสอง', 'รับเ
 // โปรโมชั่น หมดโปรแล้วเปลี่ยน show เป็น false
 const PROMO = {
   show: true,
-  title: 'ซื้อรถยนต์ 1 คัน\nแถมมอเตอร์ไซค์ 1 คัน',
-  detail: 'โปรโมชั่นต้อนรับปีใหม่ รับมอเตอร์ไซค์พร้อมเล่มทะเบียน',
-  terms: 'สอบถามรถที่ร่วมรายการและเงื่อนไขกับร้านก่อนจอง',
+  title: 'โปรส่งท้ายปีเก่า ต้อนรับปีใหม่',
+  detail: 'ซื้อรถยนต์มือสองคันที่ร่วมรายการ เลือกรับโปรโมชั่นจากร้าน',
+  gifts: ['มอเตอร์ไซค์ 1 คัน พร้อมเล่มทะเบียน', 'ทองคำหนัก 1 สลึง', 'เงินช่วยเหลือสูงสุด 30,000 บาท'],
+  extra: 'รถบางคันมีราคาพิเศษ',
+  terms: 'เฉพาะรถที่ร่วมรายการ ของแถมมีจำนวนจำกัด จนกว่าของแถมจะหมด สอบถามเงื่อนไขกับร้านก่อนจอง',
   photo: 'promo.jpg',
-  poster: 'promo-poster.jpg',
 };
+// รถที่ร่วมรายการแถมมอเตอร์ไซค์ ให้ใส่ promo: true ในรถคันนั้น
 
 // วิดีโอจาก Facebook ใส่ลิงก์เพิ่มได้ ใส่ title เป็นชื่อคลิปได้
 // ลิงก์เต็มแบบ https://www.facebook.com/reel/ตัวเลข จะเล่นในหน้าเว็บได้เลย ลิงก์แบบ /share/ จะเป็นปุ่มเปิดไป Facebook
@@ -58,6 +60,7 @@ const CARS = [
     warranty: '',
     points: ['รถบ้าน มือเดียวป้ายแดง', 'รถจอดที่สงขลา'],
     finance: 'ดาวน์ 50,000 บาท ผ่อนเดือนละ 5,000 กว่าบาท',  // ตัวอย่างค่างวดจากร้าน
+    promo: true,
     sold: false,
     photos: ['cars/dmax-front.jpg', 'cars/dmax-front-right.jpg', 'cars/dmax-left.jpg', 'cars/dmax-rear-left.jpg', 'cars/dmax-rear-right.jpg', 'cars/dmax-rear.jpg', 'cars/dmax-nose.jpg', 'cars/dmax-driver.jpg', 'cars/dmax-dash.jpg', 'cars/dmax-odometer.jpg', 'cars/dmax-gear.jpg', 'cars/dmax-cabin.jpg', 'cars/dmax-cabin-2.jpg', 'cars/dmax-back-seat.jpg', 'cars/dmax-back-seat-2.jpg'],
   },
@@ -74,6 +77,7 @@ const CARS = [
     km: '23,934',
     warranty: 'เครื่องยนต์และเกียร์ 6 เดือน หรือ 10,000 กม.',
     points: ['รถประวัติดี มือเดียวป้ายแดง', 'ประหยัดน้ำมัน คล่องตัว จอดง่าย เหมาะกับการใช้งานในเมือง', 'มีวารันตีจากศูนย์บริการตั้งแต่ออกป้ายแดง', 'เล่มทะเบียนพร้อมโอน'],
+    promo: true,
     sold: false,
     photos: ['cars/mirage-front-left.jpg', 'cars/mirage-front-right.jpg', 'cars/mirage-front.jpg', 'cars/mirage-left.jpg', 'cars/mirage-right.jpg', 'cars/mirage-rear-left.jpg', 'cars/mirage-rear-right.jpg', 'cars/mirage-rear.jpg', 'cars/mirage-wheel.jpg', 'cars/mirage-engine.jpg', 'cars/mirage-cabin.jpg', 'cars/mirage-driver.jpg', 'cars/mirage-gear.jpg', 'cars/mirage-front-seat.jpg', 'cars/mirage-odometer.jpg'],
   },
@@ -90,6 +94,7 @@ const CARS = [
     km: '163,000',
     warranty: 'เครื่องยนต์และเกียร์ 3 เดือน',
     points: ['แต่งทรงสปอร์ต ขับง่าย ดูแลง่าย', 'สเกิร์ตรอบคัน พร้อมล้อแม็ก', 'รับประกันไม่มีน้ำท่วม พลิกคว่ำ ชนหนัก หรือติดแก๊ส'],
+    promo: true,
     sold: false,
     photos: ['cars/vios-black-front-left.jpg', 'cars/vios-black-front-right.jpg', 'cars/vios-black-front.jpg', 'cars/vios-black-left.jpg', 'cars/vios-black-right.jpg', 'cars/vios-black-rear-left.jpg', 'cars/vios-black-rear-right.jpg', 'cars/vios-black-rear.jpg', 'cars/vios-black-engine.jpg', 'cars/vios-black-cabin.jpg', 'cars/vios-black-driver.jpg', 'cars/vios-black-gear.jpg', 'cars/vios-black-front-seat.jpg', 'cars/vios-black-front-seat-2.jpg', 'cars/vios-black-back-seat.jpg', 'cars/vios-black-back-seat-2.jpg'],
   },
@@ -100,12 +105,13 @@ const CARS = [
     engine: '1.2 ลิตร',
     gear: 'อัตโนมัติ',
     color: 'เทา',
-    price: '299,000',    // ข้อความล่าสุด โปสเตอร์เดิมเขียน 289,000
+    price: '299,000',
     model: '2016',
     registered: '2017',
     km: '132,169',
     warranty: '',
     points: ['แต่งทรงสปอร์ต ประหยัดน้ำมัน คล่องตัว จุของเยอะ', 'สเกิร์ตรอบคัน แต่งขอบแดง', 'ล้อแม็กซิ่ง', 'แอร์เย็นฉ่ำ'],
+    promo: true,
     sold: false,
     photos: ['cars/yaris-grey-front-left.jpg', 'cars/yaris-grey-front-right.jpg', 'cars/yaris-grey-front.jpg', 'cars/yaris-grey-left.jpg', 'cars/yaris-grey-right.jpg', 'cars/yaris-grey-rear-left.jpg', 'cars/yaris-grey-rear-right.jpg', 'cars/yaris-grey-rear.jpg', 'cars/yaris-grey-cabin.jpg', 'cars/yaris-grey-driver.jpg', 'cars/yaris-grey-driver-2.jpg', 'cars/yaris-grey-gear.jpg', 'cars/yaris-grey-front-seat.jpg', 'cars/yaris-grey-front-seat-2.jpg', 'cars/yaris-grey-back-seat.jpg', 'cars/yaris-grey-odometer.jpg'],
   },
@@ -122,6 +128,7 @@ const CARS = [
     km: '225,925',
     warranty: '',
     points: ['รถบ้าน มือเดียว', 'ขับง่าย ห้องโดยสารกว้าง นั่งสบาย', 'เบาะหนังสีดำ', 'เครื่องเสียงเดิมจากโรงงาน', 'แอร์เย็นฉ่ำ'],
+    promo: true,
     sold: false,
     photos: ['cars/city-front.jpg', 'cars/city-front-right.jpg', 'cars/city-nose.jpg', 'cars/city-left.jpg', 'cars/city-right.jpg', 'cars/city-rear-left.jpg', 'cars/city-rear-right.jpg', 'cars/city-rear.jpg', 'cars/city-engine.jpg', 'cars/city-cabin.jpg', 'cars/city-driver.jpg', 'cars/city-gear.jpg', 'cars/city-front-seat.jpg', 'cars/city-back-seat.jpg', 'cars/city-back-seat-2.jpg', 'cars/city-odometer.jpg'],
   },
@@ -141,13 +148,30 @@ const CARS = [
     photos: ['cars/yaris-front.jpg', 'cars/yaris-side.jpg', 'cars/yaris-rear-left.jpg', 'cars/yaris-rear.jpg', 'cars/yaris-front-wheel.jpg', 'cars/yaris-engine.jpg', 'cars/yaris-cabin.jpg', 'cars/yaris-door.jpg'],
   },
   {
+    id: 'vios-e-2011',  // ทะเบียน 4321
+    name: 'Toyota Vios E',
+    type: 'รถเก๋ง',
+    engine: '1.5 ลิตร',
+    gear: 'อัตโนมัติ',
+    color: 'ขาว',
+    price: '169,000',
+    model: '2011',
+    registered: '',
+    km: '166,959',      // ตามหน้าปัดในรูป
+    warranty: '',
+    points: ['เบาะหนังสีดำ', 'สเกิร์ตรอบคัน พร้อมล้อแม็ก', 'อะไหล่หาง่าย ดูแลไม่ยุ่งยาก'],
+    promo: true,
+    sold: false,
+    photos: ['cars/vios-e-front-right.jpg', 'cars/vios-e-front.jpg', 'cars/vios-e-front-left.jpg', 'cars/vios-e-left.jpg', 'cars/vios-e-right.jpg', 'cars/vios-e-rear-right.jpg', 'cars/vios-e-rear-left.jpg', 'cars/vios-e-rear.jpg', 'cars/vios-e-engine.jpg', 'cars/vios-e-cabin.jpg', 'cars/vios-e-driver.jpg', 'cars/vios-e-front-seats.jpg', 'cars/vios-e-passenger.jpg', 'cars/vios-e-back-seat.jpg', 'cars/vios-e-odometer.jpg'],
+  },
+  {
     id: 'vios-2011',
     name: 'Toyota Vios 1.5 E เกียร์ออโต้',
     type: 'รถเก๋ง',
     engine: '1.5 ลิตร',
     gear: 'อัตโนมัติ',
     color: 'ขาว',
-    price: '',          // รอยืนยันราคา: ข้อความเดิม 159,000 โปสเตอร์ 169,000
+    price: '',          // ทะเบียน 8899 รอยืนยันราคา: ข้อความเดิม 159,000 โปสเตอร์เดิม 169,000
     model: '2011',
     registered: '',
     km: '',             // ยังไม่ได้รับเลขไมล์
@@ -155,6 +179,22 @@ const CARS = [
     points: ['รถบ้าน ประวัติดี', 'ไม่มีชนหนักหรือน้ำท่วม', 'น็อตไม่ขยับ', 'ขับดี ไม่มีสะดุด', 'เครื่องเสียงหน้าจอสัมผัส', 'เบาะหนังสีดำ แอร์เย็น', 'สเกิร์ตรอบคัน พร้อมล้อแม็ก', 'ต่อ พ.ร.บ. และภาษีเรียบร้อย'],
     sold: false,
     photos: ['cars/vios-front.jpg', 'cars/vios-front-right.jpg', 'cars/vios-left.jpg', 'cars/vios-right.jpg', 'cars/vios-rear-left.jpg', 'cars/vios-rear-right.jpg', 'cars/vios-rear.jpg', 'cars/vios-wheel.jpg', 'cars/vios-engine.jpg', 'cars/vios-cabin.jpg', 'cars/vios-driver.jpg', 'cars/vios-back-seat.jpg'],
+  },
+  {
+    id: 'dmax-2013',
+    name: 'Isuzu D-Max X-Series',
+    type: 'กระบะแค็บ',
+    engine: '',
+    gear: 'ธรรมดา',
+    color: 'ขาว',
+    price: '329,000',
+    model: '2013',
+    registered: '',
+    km: '',             // ยังไม่ได้รับเลขไมล์
+    warranty: '',
+    promo: true,
+    sold: false,
+    photos: ['cars/dmax-x-front.jpg', 'cars/dmax-x-nose.jpg', 'cars/dmax-x-rear.jpg', 'cars/dmax-x-cabin.jpg'],
   },
   {
     id: 'dmax-2015',
@@ -169,6 +209,7 @@ const CARS = [
     km: '',
     warranty: '',
     points: ['รถสวยเดิม น็อตไม่ขยับ'],
+    promo: true,
     sold: false,
     photos: ['cars/dmax-s-front.jpg', 'cars/dmax-s-rear.jpg', 'cars/dmax-s-cabin.jpg'],
   },
@@ -205,6 +246,22 @@ const CARS = [
     photos: ['cars/vios-silver-front.jpg', 'cars/vios-silver-rear.jpg', 'cars/vios-silver-cabin.jpg'],
   },
   {
+    id: 'civic-fd-2010',  // ทะเบียน 8911
+    name: 'Honda Civic FD',
+    type: 'รถเก๋ง',
+    engine: '',
+    gear: 'อัตโนมัติ',
+    color: 'ดำ',
+    price: '199,000',
+    model: '2010',
+    registered: '',
+    km: '',             // ยังไม่ได้รับเลขไมล์
+    warranty: '',
+    promo: true,
+    sold: false,
+    photos: ['cars/civic-fd-front.jpg', 'cars/civic-fd-side.jpg', 'cars/civic-fd-rear.jpg', 'cars/civic-fd-cabin.jpg'],
+  },
+  {
     id: 'civic-2010',
     name: 'Honda Civic Top',
     type: 'รถเก๋ง',
@@ -234,6 +291,7 @@ const CARS = [
     km: '',
     warranty: '',
     points: ['มือเดียวป้ายแดง', 'ปุ่มสตาร์ต'],
+    promo: true,
     sold: false,
     photos: ['cars/attrage-front.jpg', 'cars/attrage-rear.jpg', 'cars/attrage-cabin.jpg'],
   },
@@ -265,6 +323,7 @@ const CARS = [
     km: '130,000',
     warranty: '',
     points: ['เดิม น็อตไม่ขยับ', 'รถบ้าน ประวัติดี', 'กุญแจสำรองครบ'],
+    promo: true,
     sold: false,
     photos: ['cars/altis-front.jpg', 'cars/altis-rear.jpg', 'cars/altis-cabin.jpg'],
   },
