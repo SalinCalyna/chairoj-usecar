@@ -52,7 +52,7 @@ ${ld(data)}
 <body class="solo">
 ${logo}
 <header class="top"><div class="wrap">
-  <a class="brand" href="../" aria-label="${NAME} หน้าแรก"><svg aria-hidden="true"><use href="#logo"/></svg></a>
+  <a class="brand" href="../" aria-label="${NAME} หน้าแรก"><svg aria-hidden="true"><use href="#carmark"/></svg></a>
   <nav aria-label="เมนูหลัก"><a href="../#cars">รถที่มีตอนนี้</a><a class="tel" href="tel:${intl}">โทร ${SHOP.phone}</a></nav>
 </div></header>
 <main id="carview" class="wrap">
