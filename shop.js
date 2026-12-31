@@ -289,12 +289,12 @@ const CARS = [
     price: '169,000',
     model: '2014',
     registered: '2015',
-    km: '',
+    km: '121,293',      // ตามหน้าปัดในรูป
     warranty: '',
-    points: ['มือเดียวป้ายแดง', 'ปุ่มสตาร์ต'],
+    points: ['รถบ้าน มือเดียวป้ายแดง', 'บุ๊กเซอร์วิสครบ', 'ปุ่มสตาร์ต', 'ประหยัดน้ำมัน', 'ห้องโดยสารกว้าง', 'จุของได้เยอะ'],
     promo: true,
     sold: false,
-    photos: ['cars/attrage-front.jpg', 'cars/attrage-rear.jpg', 'cars/attrage-cabin.jpg'],
+    photos: ['cars/attrage-front-left.jpg', 'cars/attrage-front.jpg', 'cars/attrage-front-right.jpg', 'cars/attrage-right.jpg', 'cars/attrage-rear-right.jpg', 'cars/attrage-rear-left.jpg', 'cars/attrage-rear.jpg', 'cars/attrage-cabin.jpg', 'cars/attrage-driver.jpg', 'cars/attrage-wheel.jpg', 'cars/attrage-gear.jpg', 'cars/attrage-front-seats.jpg', 'cars/attrage-passenger-seats.jpg', 'cars/attrage-back-seat.jpg', 'cars/attrage-back-seat-left.jpg', 'cars/attrage-odometer.jpg'],
   },
   {
     id: 'jazz-2009',
