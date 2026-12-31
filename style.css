@@ -101,13 +101,12 @@ html:is([lang=zh-Hans],[lang=ms-Arab]) .finder p{font-style:normal}
 .promo .btn.light{background:#fff}.promo .btn.light:hover{background:#E3E3E3}
 
 .ask{background:linear-gradient(105deg,#FFD84A,var(--yellow) 55%,#FFB800)}
-.ask .wrap{display:grid;grid-template-columns:.5fr 1fr;gap:96px}
+.ask .wrap{display:grid;grid-template-columns:.75fr 1fr;gap:64px}
 .ask .wrap>div{padding-block:96px}
 .ask form{margin-top:28px}
 figure{position:relative;overflow:hidden;min-height:520px;contain:size;display:flex;flex-direction:column;align-items:center;justify-content:safe flex-end;padding-top:44px}
-figure img{flex:none;width:min(400px,100%);height:auto}
-figcaption{position:absolute;bottom:14px;inset-inline-start:50%;transform:translateX(-50%);display:flex;align-items:baseline;gap:10px;padding:7px 20px;background:var(--brand);color:#fff;border-radius:4px;line-height:1.35;white-space:nowrap}
-[dir=rtl] figcaption{transform:translateX(50%)}
+figure img{flex:none;width:100%;height:auto}
+figcaption{position:absolute;bottom:14px;left:27%;transform:translateX(-50%);display:flex;align-items:baseline;gap:10px;padding:7px 20px;background:var(--brand);color:#fff;border-radius:4px;line-height:1.35;white-space:nowrap}
 figcaption strong{font-weight:600;font-size:1.125rem}figcaption span{font-size:.9375rem}
 .ask .chips label,.ask select{border-color:#0000}.ask .chips label:hover{border-color:var(--ink)}.ask .msg{border-color:#0000}
 #pick legend,#pick .budget span{color:var(--ink);display:block;font-weight:500;font-size:1rem;margin-bottom:8px;padding:0}
@@ -306,7 +305,7 @@ footer :focus-visible{outline-color:#fff;box-shadow:none}
   .services{grid-template-columns:repeat(2,minmax(0,1fr));padding:0}.services a{overflow-wrap:anywhere}.services li{border:0!important;box-shadow:0 0 0 .5px var(--line)}.services svg{width:38px;height:38px;padding:8px}
   .services a{min-height:76px;font-size:1rem;gap:10px;justify-content:flex-start;padding-inline-start:16px;line-height:1.35}
   .ask .wrap{gap:0}.ask .wrap>div{padding-block:0 48px;order:-1;padding-top:52px}
-  figure{min-height:0;height:469px}figure{padding-top:28px}figure img{width:290px}figcaption{bottom:12px}
+  figure{min-height:0;width:min(100%,400px);aspect-ratio:743/850;margin-inline:auto;padding-top:0}figcaption{bottom:10px;padding:5px 14px;gap:8px}
   .result{padding:28px 24px}
   #tips li:not(.on){display:none}
   .detail{grid-template-columns:minmax(0,1fr)}
