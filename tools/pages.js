@@ -104,5 +104,7 @@ let h = fs.readFileSync(at('index.html'), 'utf8');
 const put = (name, s) => { const re = new RegExp(`(<!-- ${name} -->)[\\s\\S]*?(<!-- /${name} -->)`); if (!re.test(h)) throw Error(name); h = h.replace(re, (_, a, b) => `${a}\n${s}\n${b}`); };
 put('shop-data', ld({ '@context':'https://schema.org', ...dealer }));
 put('car-links', `<ul class="more">${cars.map(c => `<li><a href="car/${c.id}.html">${esc(full(c))} ${cost(c)}</a></li>`).join('')}</ul>`);
-fs.writeFileSync(at('index.html'), h);
+const stamp = s => s.replace(/(href|src)="(\.\.\/)?((?:style\.css|shop\.js|lang\.js|app\.js|cover\.jpg|owner\.webp))(\?v=\w+)?"/g, (_, a, u, f) => `${a}="${u || ''}${f}?v=${require('crypto').createHash('md5').update(fs.readFileSync(at(f))).digest('hex').slice(0, 8)}"`);
+fs.writeFileSync(at('index.html'), stamp(h));
+for (const c of cars) { const f = at(`car/${c.id}.html`); fs.writeFileSync(f, stamp(fs.readFileSync(f, 'utf8'))); }
 console.log(cars.length, 'cars');
