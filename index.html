@@ -18,7 +18,8 @@
 <link rel="alternate" hreflang="zh-Hans" href="https://salincalyna.github.io/chairoj-usecar/?lang=zh-Hans">
 <link rel="alternate" hreflang="ms-Arab" href="https://salincalyna.github.io/chairoj-usecar/?lang=ms-Arab">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/anuphan-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/kanit-thai-700-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/anuphan-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -32,7 +33,7 @@
     <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="เมนู"><span></span></button>
     <nav id="nav" aria-label="เมนูหลัก">
       <a href="#cars">รถที่มีตอนนี้</a>
-      <a href="#loan">คำนวณไฟแนนซ์</a>
+      <a href="#finance">คำนวณไฟแนนซ์</a>
       <a href="#check">เช็กก่อนซื้อ</a>
       <a href="#docs">เอกสาร</a>
       <a href="#way" id="nav-way" hidden>ทางมาร้าน</a>
@@ -50,16 +51,27 @@
 <div class="hero" id="main">
   <img src="shop.jpg" width="954" height="634" alt="เจ้าของร้านยืนหน้าเต็นท์รถชัยโรจน์ ยูสคาร์ หลังคาสีเหลืองดำ มีรถจอดเรียงอยู่ด้านหลัง" fetchpriority="high">
   <div class="say">
-    <h1>ชัยโรจน์ ยูสคาร์</h1>
+    <h1><span>ชัยโรจน์</span> <span>ยูสคาร์</span></h1>
     <p>รับซื้อ ขาย แลกเปลี่ยนรถยนต์มือสอง<br>ต.เกาะแต้ว อ.เมือง จ.สงขลา</p>
     <div class="acts">
-      <a class="btn yellow" href="#cars">เลือกดูรถ</a>
+      <a class="btn dark" href="#cars">เลือกดูรถ</a>
       <a class="btn" data-phone hidden></a>
     </div>
     <a class="reviews" id="reviews" href="https://www.facebook.com/ChairojUseCar/reviews" target="_blank" rel="noopener" hidden></a>
   </div>
 </div>
+<div class="finder" id="finder" hidden>
+  <div class="wrap"><p>เลือกตามงบ</p><div id="budgets"></div></div>
+</div>
 <ul class="services" id="services" aria-label="บริการของร้าน"></ul>
+
+<section class="star" id="star" aria-label="รถแนะนำ" hidden>
+  <div class="wrap">
+    <h2>รถแนะนำ</h2>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="pickers" id="pickers"></div>
+  </div>
+</section>
 
 <section class="stock wrap" id="cars">
   <h2>รถที่มีตอนนี้</h2>
@@ -70,13 +82,6 @@
         <a class="btn" href="https://www.facebook.com/ChairojUseCar" target="_blank" rel="noopener">ดูรถบนเพจ Facebook</a>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="videos" id="videos" hidden>
-  <div class="wrap">
-    <h2>วิดีโอจากร้าน</h2>
-    <ul id="clips"></ul>
   </div>
 </section>
 
@@ -95,6 +100,95 @@
       </div>
     </div>
   </div>
+</section>
+
+<section class="finance" id="finance">
+  <div class="wrap">
+    <h2>คำนวณไฟแนนซ์</h2>
+    <div class="tabs" role="tablist" aria-label="คำนวณไฟแนนซ์">
+      <button type="button" role="tab" id="tab-borrow" aria-controls="borrow" aria-selected="true">คิดจากรายได้</button>
+      <button type="button" role="tab" id="tab-loan" aria-controls="loan" aria-selected="false" tabindex="-1">คิดจากราคารถ</button>
+    </div>
+  </div>
+<div class="loan borrow" id="borrow" role="tabpanel" aria-labelledby="tab-borrow">
+  <div class="wrap">
+    <div class="inputs">
+      <h3>รายได้เท่านี้ กู้ได้ประมาณกี่บาท</h3>
+      <fieldset class="terms">
+        <legend>อาชีพ</legend>
+        <div id="jobs"></div>
+      </fieldset>
+      <div class="money">
+        <label>รายได้ต่อเดือน (บาท) <input type="number" id="income" min="0" step="1000" inputmode="numeric" value="20000"></label>
+        <label>หนี้ที่ผ่อนอยู่ต่อเดือน (บาท) <input type="number" id="debt" min="0" step="500" inputmode="numeric" value="0"></label>
+        <label>เงินดาวน์ที่มี (บาท) <input type="number" id="cash" min="0" step="1000" inputmode="numeric" value="0"></label>
+      </div>
+      <label for="share">ผ่อนหนี้ทั้งหมดไม่เกินกี่ % ของรายได้ <output id="share-o"></output></label>
+      <input type="range" id="share" min="20" max="50" step="5" value="40">
+      <label for="brate">ดอกเบี้ยคงที่ต่อปี <output id="brate-o"></output></label>
+      <input type="range" id="brate" min="1" max="8" step="0.25" value="5">
+      <fieldset class="terms">
+        <legend>ผ่อนกี่เดือน</legend>
+        <div id="bterms"></div>
+      </fieldset>
+    </div>
+    <div class="result" aria-live="polite">
+      <p>วงเงินกู้โดยประมาณ</p>
+      <p class="big"><output id="can"></output> <span>บาท</span></p>
+      <p id="full" hidden>หนี้เดิมเต็มสัดส่วนที่ตั้งไว้แล้ว ลองปรับตัวเลข หรือปรึกษาร้านก่อนได้</p>
+      <dl>
+        <div><dt>ผ่อนรถได้ต่อเดือน</dt><dd id="can-pay"></dd></div>
+        <div><dt>งบซื้อรถรวมเงินดาวน์</dt><dd id="can-buy"></dd></div>
+      </dl>
+      <div id="fits"></div>
+      <a class="btn yellow" id="borrow-ask" target="_blank" rel="noopener">ปรึกษาไฟแนนซ์กับร้าน</a>
+      <p class="note">ตัวเลขนี้เป็นการประมาณ ไม่ใช่ผลอนุมัติหรือข้อเสนอของร้าน คิดจากรายได้ หนี้เดิม และสัดส่วนที่คุณตั้งเอง อาชีพไม่ได้เปลี่ยนตัวเลข แต่มีผลกับเอกสารที่ต้องใช้ ยังไม่รวม VAT และค่าธรรมเนียม</p>
+    </div>
+  </div>
+  <div class="wrap papers">
+    <div>
+      <h4>เอกสารที่ควรเตรียม</h4>
+      <ul id="papers"></ul>
+    </div>
+    <div>
+      <h4>ควรรู้ก่อนกู้</h4>
+      <ul>
+        <li>ไฟแนนซ์แต่ละแห่งดูรายได้ หนี้เดิม ประวัติชำระหนี้ และอายุรถต่างกัน บางแห่งอาจขอผู้ค้ำประกันหรือเงินดาวน์เพิ่ม</li>
+        <li>รถอายุมากอาจกู้ได้น้อยกว่า ผ่อนได้สั้นกว่า หรือจัดไฟแนนซ์ไม่ได้</li>
+        <li>เช่าซื้อรถมือสองเพื่อใช้ส่วนตัว ดอกเบี้ยแบบลดต้นลดดอกต้องไม่เกิน 15% ต่อปี</li>
+        <li>ขอดูตารางค่างวด ค่าธรรมเนียม และส่วนลดเมื่อปิดบัญชีก่อนกำหนด ก่อนเซ็นสัญญา</li>
+      </ul>
+      <p class="note">อ้างอิง <a href="https://www.bot.or.th/th/research-and-publications/articles-and-publications/articles/prachachat-chayawadee-may26.html" target="_blank" rel="noopener">ธนาคารแห่งประเทศไทย</a> <a href="https://www.kasikornbank.com/th/personal/autoloan/Pages/used-car.aspx" target="_blank" rel="noopener">ธนาคารกสิกรไทย</a></p>
+    </div>
+  </div>
+</div>
+<div class="loan" id="loan" role="tabpanel" aria-labelledby="tab-loan" hidden>
+  <div class="wrap">
+    <div class="inputs">
+      <h3>คำนวณค่างวด</h3>
+      <label for="price">ราคารถ <output id="price-o"></output></label>
+      <input type="range" id="price" min="100000" max="1500000" step="1000" value="249000">
+      <label for="down">เงินดาวน์ <output id="down-o"></output></label>
+      <input type="range" id="down" min="0" max="50" step="5" value="20">
+      <label for="rate">ดอกเบี้ยคงที่ต่อปี <output id="rate-o"></output></label>
+      <input type="range" id="rate" min="1" max="8" step="0.25" value="5">
+      <fieldset class="terms">
+        <legend>ผ่อนกี่เดือน</legend>
+        <div id="terms"></div>
+      </fieldset>
+    </div>
+    <div class="result">
+      <p>ค่างวดโดยประมาณ</p>
+      <p class="big"><output id="pay"></output> <span>บาทต่อเดือน</span></p>
+      <dl>
+        <div><dt>ยอดจัด</dt><dd id="fin"></dd></div>
+        <div><dt>ดอกเบี้ยตลอดสัญญา</dt><dd id="int"></dd></div>
+        <div><dt>เทียบเป็นแบบลดต้นลดดอก</dt><dd id="eir"></dd></div>
+      </dl>
+      <p class="note">ดอกเบี้ย 5% เป็นตัวเลขตั้งต้นให้ลองคำนวณ ไม่ใช่ข้อเสนอของร้าน ค่างวดนี้ยังไม่รวม VAT และค่าธรรมเนียม ยอดจริงขึ้นอยู่กับไฟแนนซ์</p>
+    </div>
+  </div>
+</div>
 </section>
 
 <section class="ask" id="ask">
@@ -132,84 +226,10 @@
   </div>
 </section>
 
-<section class="loan" id="loan">
+<section class="videos" id="videos" hidden>
   <div class="wrap">
-    <div class="inputs">
-      <h2>คำนวณค่างวด</h2>
-      <label for="price">ราคารถ <output id="price-o"></output></label>
-      <input type="range" id="price" min="100000" max="1500000" step="1000" value="249000">
-      <label for="down">เงินดาวน์ <output id="down-o"></output></label>
-      <input type="range" id="down" min="0" max="50" step="5" value="20">
-      <label for="rate">ดอกเบี้ยคงที่ต่อปี <output id="rate-o"></output></label>
-      <input type="range" id="rate" min="1" max="8" step="0.25" value="5">
-      <fieldset class="terms">
-        <legend>ผ่อนกี่เดือน</legend>
-        <div id="terms"></div>
-      </fieldset>
-    </div>
-    <div class="result">
-      <p>ค่างวดโดยประมาณ</p>
-      <p class="big"><output id="pay"></output> <span>บาทต่อเดือน</span></p>
-      <dl>
-        <div><dt>ยอดจัด</dt><dd id="fin"></dd></div>
-        <div><dt>ดอกเบี้ยตลอดสัญญา</dt><dd id="int"></dd></div>
-        <div><dt>เทียบเป็นแบบลดต้นลดดอก</dt><dd id="eir"></dd></div>
-      </dl>
-      <p class="note">ดอกเบี้ย 5% เป็นตัวเลขตั้งต้นให้ลองคำนวณ ไม่ใช่ข้อเสนอของร้าน ค่างวดนี้ยังไม่รวม VAT และค่าธรรมเนียม ยอดจริงขึ้นอยู่กับไฟแนนซ์</p>
-    </div>
-  </div>
-</section>
-
-<section class="loan borrow" id="borrow">
-  <div class="wrap">
-    <div class="inputs">
-      <h2>รายได้เท่านี้ กู้ได้ประมาณกี่บาท</h2>
-      <fieldset class="terms">
-        <legend>อาชีพ</legend>
-        <div id="jobs"></div>
-      </fieldset>
-      <div class="money">
-        <label>รายได้ต่อเดือน (บาท) <input type="number" id="income" min="0" step="1000" inputmode="numeric" value="20000"></label>
-        <label>หนี้ที่ผ่อนอยู่ต่อเดือน (บาท) <input type="number" id="debt" min="0" step="500" inputmode="numeric" value="0"></label>
-        <label>เงินดาวน์ที่มี (บาท) <input type="number" id="cash" min="0" step="1000" inputmode="numeric" value="0"></label>
-      </div>
-      <label for="share">ผ่อนหนี้ทั้งหมดไม่เกินกี่ % ของรายได้ <output id="share-o"></output></label>
-      <input type="range" id="share" min="20" max="50" step="5" value="40">
-      <label for="brate">ดอกเบี้ยคงที่ต่อปี <output id="brate-o"></output></label>
-      <input type="range" id="brate" min="1" max="8" step="0.25" value="5">
-      <fieldset class="terms">
-        <legend>ผ่อนกี่เดือน</legend>
-        <div id="bterms"></div>
-      </fieldset>
-    </div>
-    <div class="result" aria-live="polite">
-      <p>วงเงินกู้โดยประมาณ</p>
-      <p class="big"><output id="can"></output> <span>บาท</span></p>
-      <p id="full" hidden>หนี้เดิมเต็มสัดส่วนที่ตั้งไว้แล้ว ลองปรับตัวเลข หรือปรึกษาร้านก่อนได้</p>
-      <dl>
-        <div><dt>ผ่อนรถได้ต่อเดือน</dt><dd id="can-pay"></dd></div>
-        <div><dt>งบซื้อรถรวมเงินดาวน์</dt><dd id="can-buy"></dd></div>
-      </dl>
-      <div id="fits"></div>
-      <a class="btn yellow" id="borrow-ask" target="_blank" rel="noopener">ปรึกษาไฟแนนซ์กับร้าน</a>
-      <p class="note">ตัวเลขนี้เป็นการประมาณ ไม่ใช่ผลอนุมัติหรือข้อเสนอของร้าน คิดจากรายได้ หนี้เดิม และสัดส่วนที่คุณตั้งเอง อาชีพไม่ได้เปลี่ยนตัวเลข แต่มีผลกับเอกสารที่ต้องใช้ ยังไม่รวม VAT และค่าธรรมเนียม</p>
-    </div>
-  </div>
-  <div class="wrap papers">
-    <div>
-      <h3>เอกสารที่ควรเตรียม</h3>
-      <ul id="papers"></ul>
-    </div>
-    <div>
-      <h3>ควรรู้ก่อนกู้</h3>
-      <ul>
-        <li>ไฟแนนซ์แต่ละแห่งดูรายได้ หนี้เดิม ประวัติชำระหนี้ และอายุรถต่างกัน บางแห่งอาจขอผู้ค้ำประกันหรือเงินดาวน์เพิ่ม</li>
-        <li>รถอายุมากอาจกู้ได้น้อยกว่า ผ่อนได้สั้นกว่า หรือจัดไฟแนนซ์ไม่ได้</li>
-        <li>เช่าซื้อรถมือสองเพื่อใช้ส่วนตัว ดอกเบี้ยแบบลดต้นลดดอกต้องไม่เกิน 15% ต่อปี</li>
-        <li>ขอดูตารางค่างวด ค่าธรรมเนียม และส่วนลดเมื่อปิดบัญชีก่อนกำหนด ก่อนเซ็นสัญญา</li>
-      </ul>
-      <p class="note">อ้างอิง <a href="https://www.bot.or.th/th/research-and-publications/articles-and-publications/articles/prachachat-chayawadee-may26.html" target="_blank" rel="noopener">ธนาคารแห่งประเทศไทย</a> <a href="https://www.kasikornbank.com/th/personal/autoloan/Pages/used-car.aspx" target="_blank" rel="noopener">ธนาคารกสิกรไทย</a></p>
-    </div>
+    <h2>วิดีโอจากร้าน</h2>
+    <ul id="clips"></ul>
   </div>
 </section>
 

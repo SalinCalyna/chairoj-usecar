@@ -24,7 +24,7 @@ const SERVICES = ['รับซื้อรถมือสอง', 'รับเ
 // โปรโมชั่น หมดโปรแล้วเปลี่ยน show เป็น false
 const PROMO = {
   show: true,
-  title: 'โปรส่งท้ายปีเก่า ต้อนรับปีใหม่',
+  title: 'โปรส่งท้ายปีเก่า\nต้อนรับปีใหม่',
   detail: 'ซื้อรถยนต์มือสองคันที่ร่วมรายการ เลือกรับโปรโมชั่นจากร้าน',
   gifts: ['มอเตอร์ไซค์ 1 คัน พร้อมเล่มทะเบียน', 'ทองคำหนัก 1 สลึง', 'เงินช่วยเหลือสูงสุด 30,000 บาท'],
   extra: 'รถบางคันมีราคาพิเศษ',
@@ -38,6 +38,7 @@ const PROMO = {
 const VIDEOS = [
   { url: 'https://www.facebook.com/share/r/19uJA2VyRn/', title: '' },
   { url: 'https://www.facebook.com/share/r/1ARWEHMAgD/', title: '' },
+  { url: 'https://www.facebook.com/share/r/1GHpqe4x8e/', title: '' },
 ];
 
 // รถหนึ่งคันคือหนึ่งก้อน { ... } คั่นแต่ละคันด้วยจุลภาค
@@ -315,16 +316,16 @@ const CARS = [
     name: 'Toyota Corolla Altis 1.6 E',
     type: 'รถเก๋ง',
     engine: '1.6 ลิตร',
-    gear: '',
+    gear: 'อัตโนมัติ',
     color: 'ดำ',
     price: '159,000',
     model: '2009',
     registered: '2010',
-    km: '130,000',
+    km: '130,519',      // ตามหน้าปัดในรูป
     warranty: '',
-    points: ['เดิม น็อตไม่ขยับ', 'รถบ้าน ประวัติดี', 'กุญแจสำรองครบ'],
+    points: ['เดิม น็อตไม่ขยับ', 'รถบ้าน ประวัติดี', 'กุญแจสำรองครบ', 'จอ Android ระบบทัชสกรีน', 'แอร์เย็นฉ่ำ', 'ห้องโดยสารกว้าง', 'อะไหล่หาง่าย ดูแลไม่ยุ่งยาก'],
     promo: true,
     sold: false,
-    photos: ['cars/altis-front.jpg', 'cars/altis-rear.jpg', 'cars/altis-cabin.jpg'],
+    photos: ['cars/altis-front-right.jpg', 'cars/altis-front.jpg', 'cars/altis-front-left.jpg', 'cars/altis-right.jpg', 'cars/altis-left.jpg', 'cars/altis-rear-right.jpg', 'cars/altis-rear-left.jpg', 'cars/altis-rear.jpg', 'cars/altis-cabin.jpg', 'cars/altis-driver.jpg', 'cars/altis-passenger.jpg', 'cars/altis-wheel.jpg', 'cars/altis-front-seats.jpg', 'cars/altis-passenger-seats.jpg', 'cars/altis-cabin-2.jpg', 'cars/altis-odometer.jpg'],
   },
 ];

@@ -130,7 +130,8 @@ if (CARS.length) {
     li.append(pic, el('h3', c.name),
       specs([c.model ? ['ปี {n}', c.model] : ['จดทะเบียน {n}', c.registered], ['{n} กม.', c.km], ['เกียร์{x}', c.gear], ['{x}', c.engine]]));
     const buy = el('div', '', 'buy');
-    buy.append(priceEl('p', c, 'price'), go);
+    li.insertBefore(priceEl('p', c, 'price tag'), pic.nextSibling);
+    buy.append(go);
     li.append(buy);
     li.dataset.promo = PROMO.show && c.promo && !c.sold ? 1 : '';
     li.dataset.type = c.type || '';
@@ -148,12 +149,41 @@ if (CARS.length) {
       l.append(el('span', x));
       chips.append(l);
     }
-    chips.addEventListener('change', e => {
-      for (const li of ul.children) li.hidden = e.target.value === 'ร่วมโปรปีใหม่' ? !li.dataset.promo : e.target.value !== 'ทั้งหมด' && li.dataset.type !== e.target.value;
-    });
     set.append(chips);
     bar.append(set);
   }
+  const none = el('p', 'ไม่มีรถตรงเงื่อนไขนี้ ลองเพิ่มงบหรือเลือกแบบอื่น', 'none');
+  none.hidden = true;
+  const max = el('select');
+  max.append(Object.assign(el('option', 'ทุกราคา'), { value:'' }));
+  const steps = [200000, 250000, 300000, 400000].filter(n => CARS.some(c => !c.sold && c.price && +c.price.replace(/\D/g, '') <= n));
+  for (const n of steps) max.append(Object.assign(el('option', 'ไม่เกิน {n} บาท', '', { n:baht(n) }), { value:n }));
+  const filter = () => {
+    const x = (bar.querySelector('[name=show]:checked') || { value:'ทั้งหมด' }).value;
+    for (const li of ul.children) {
+      const type = x === 'ร่วมโปรปีใหม่' ? li.dataset.promo : x === 'ทั้งหมด' || li.dataset.type === x;
+      li.hidden = !type || !!max.value && !(li.dataset.price && +li.dataset.price <= +max.value);
+    }
+    none.hidden = [...ul.children].some(li => !li.hidden);
+  };
+  bar.addEventListener('change', filter);
+  const sorts = el('div', '', 'sorts'), cap = el('label', '', 'sort');
+  cap.append(el('span', 'ราคา'), max);
+  sorts.append(cap);
+  bar.append(sorts);
+  for (const n of [...steps.slice(0, 3), '']) {
+    const b = n ? el('button', 'ไม่เกิน {n} บาท', '', { n:baht(n) }) : el('button', 'ทุกราคา');
+    b.type = 'button';
+    b.addEventListener('click', () => {
+      max.value = n;
+      const every = bar.querySelector('[name=show][value="ทั้งหมด"]');
+      if (every) every.checked = true;
+      bar.dispatchEvent(new Event('change'));
+      $('cars').scrollIntoView();
+    });
+    $('budgets').append(b);
+  }
+  $('finder').hidden = false;
   if (CARS.length > 1) {
     const l = el('label', '', 'sort'), s = el('select'), start = [...ul.children];
     l.append(el('span', 'เรียงตาม'));
@@ -163,7 +193,7 @@ if (CARS.length) {
       ul.append(...(by ? [...start].sort(by) : start));
     });
     l.append(s);
-    bar.append(l);
+    sorts.append(l);
   }
   const more = el('p', '', 'more');
   more.append(link('ดูรถคันอื่นบนเพจ Facebook', 'https://www.facebook.com/ChairojUseCar'));
@@ -176,8 +206,52 @@ if (CARS.length) {
     bar.addEventListener('change', open);
     more.prepend(all);
   }
-  $('stock').replaceChildren(bar, ul, more);
+  $('stock').replaceChildren(bar, none, ul, more);
 }
+
+/* รถแนะนำ: รถที่มีรูปจริงมากที่สุด 5 คันแรกตามลำดับใน shop.js */
+const stars = CARS.filter(c => !c.sold && c.price && c.photos.length > 10).slice(0, 5);
+function star(i) {
+  const c = stars[i], pic = link('', '#car-' + c.id, 'shot'), side = el('div', '', 'side');
+  pic.append(photo(c.photos[0], c.name));
+  side.append(el('h3', c.name), priceEl('p', c, 'price'),
+    specs([['ปี {n}', c.model], ['{n} กม.', c.km], ['เกียร์{x}', c.gear]]));
+  if (PROMO.show && c.promo) side.append(el('p', 'แถมมอเตอร์ไซค์', 'gift'));
+  side.append(link('ดูรถคันนี้', '#car-' + c.id, 'btn yellow'));
+  $('stage').replaceChildren(pic, side);
+  [...$('pickers').children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+}
+if (stars.length > 1) {
+  stars.forEach((c, i) => {
+    const b = el('button'), im = photo(c.photos[0], '');
+    b.type = 'button';
+    im.loading = 'lazy';
+    b.append(im, el('span', c.name));
+    b.addEventListener('click', () => star(i));
+    $('pickers').append(b);
+  });
+  star(0);
+  $('star').hidden = false;
+}
+
+/* แท็บคำนวณไฟแนนซ์ */
+function tab(id) {
+  for (const x of ['borrow', 'loan']) {
+    $(x).hidden = x !== id;
+    $('tab-' + x).setAttribute('aria-selected', x === id);
+    $('tab-' + x).tabIndex = x === id ? 0 : -1;
+  }
+}
+for (const x of ['borrow', 'loan']) {
+  $('tab-' + x).addEventListener('click', () => tab(x));
+  $('tab-' + x).addEventListener('keydown', e => {
+    if (!/^Arrow(Left|Right)$/.test(e.key)) return;
+    const to = x === 'loan' ? 'borrow' : 'loan';
+    tab(to);
+    $('tab-' + to).focus();
+  });
+}
+if (location.hash === '#loan') tab('loan');
 
 /* วิดีโอจาก Facebook */
 VIDEOS.forEach((v, i) => {
@@ -196,7 +270,7 @@ VIDEOS.forEach((v, i) => {
 });
 $('videos').hidden = !VIDEOS.length;
 
-$('promo-cars').addEventListener('click', () => { const i = document.querySelector('[name=show][value="ร่วมโปรปีใหม่"]'); if (i && !i.checked) i.click(); });
+$('promo-cars').addEventListener('click', () => { const m = document.querySelector('.sorts select'); if (m) m.value = ''; const i = document.querySelector('[name=show][value="ร่วมโปรปีใหม่"]'); if (i && !i.checked) i.click(); });
 
 function gallery(c, start = 0, big = false) {
   const box = el('div', '', 'gallery'), n = c.photos.length;
@@ -300,7 +374,7 @@ function carPage(c) {
     const p = +String(c.price || '').replace(/\D/g, '');
     if (p && !c.cash) {
       const l = link('คำนวณค่างวดคันนี้', '#loan', 'calc');
-      l.addEventListener('click', () => { $('price').value = p; loan(); });
+      l.addEventListener('click', () => { tab('loan'); $('price').value = p; loan(); });
       info.append(l);
     }
   }

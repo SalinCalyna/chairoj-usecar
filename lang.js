@@ -45,7 +45,7 @@ const WORDS = {
   'สวัสดี ขอสอบถามเรื่อง{x}': ['Salam, saya ingin bertanya tentang: {x}', 'Hello, I would like to ask about: {x}', '您好，我想咨询：{x}', 'السلام عليكم، ساي هندق برتاڽ تنتڠ: {x}'],
 
   // โปรโมชั่น
-  'โปรส่งท้ายปีเก่า ต้อนรับปีใหม่': ['Promosi akhir tahun dan Tahun Baharu', 'Year-end and New Year offer', '岁末迎新优惠', 'ڤروموسي اخير تاهون دان تاهون بارو'],
+  'โปรส่งท้ายปีเก่า\nต้อนรับปีใหม่': ['Promosi akhir tahun dan Tahun Baharu', 'Year-end and New Year offer', '岁末迎新优惠', 'ڤروموسي اخير تاهون دان تاهون بارو'],
   'ซื้อรถยนต์มือสองคันที่ร่วมรายการ เลือกรับโปรโมชั่นจากร้าน': ['Beli kereta terpakai yang terlibat dan pilih satu promosi daripada kedai.', 'Buy a participating used car and choose an offer from us.', '购买参与活动的二手车，可选择以下优惠。', 'بلي كريتا ترڤاكاي يڠ ترليبت، ڤيليه ڤروموسي دري كداي.'],
   'มอเตอร์ไซค์ 1 คัน พร้อมเล่มทะเบียน': ['1 motosikal bersama buku pendaftaran', '1 motorcycle with its registration book', '摩托车 1 辆，附登记证', '1 موتوسيكل برسام بوكو ڤندفترن'],
   'ทองคำหนัก 1 สลึง': ['Emas seberat 1 salueng (kira-kira 3.8 gram)', 'Gold weighing 1 salueng (about 3.8 grams)', '黄金 1 沙楞（约 3.8 克）', 'امس برت 1 سلوڠ (كيرا-كيرا 3.8 ݢرام)'],
@@ -105,6 +105,8 @@ const WORDS = {
   'อะไหล่หาง่าย ดูแลไม่ยุ่งยาก': ['Alat ganti mudah didapati, mudah dijaga', 'Parts are easy to find, simple to maintain', '配件易找，保养简单', 'الت ݢنتي موده دداڤت، موده دجاݢ'],
   'เบาะหนังสีดำ': ['Tempat duduk kulit hitam', 'Black leather seats', '黑色皮座椅', 'تمڤت دودوق كوليت هيتم'],
   'เครื่องเสียงเดิมจากโรงงาน': ['Sistem audio asal kilang', 'Original factory audio', '原厂音响', 'راديو اصل كيلڠ'],
+  'จอ Android ระบบทัชสกรีน': ['Skrin sentuh Android', 'Android touchscreen', '安卓触摸屏', 'سكرين سنتوه Android'],
+  'ห้องโดยสารกว้าง': ['Ruang penumpang luas', 'Roomy cabin', '车内空间宽敞', 'رواڠ ڤنومڤڠ لواس'],
   'แอร์เย็นฉ่ำ': ['Penghawa dingin sejuk', 'Cold air conditioning', '空调制冷好', 'ايركون سجوق'],
   'รถประวัติดี มือเดียวป้ายแดง': ['Rekod baik, seorang pemilik sejak baharu', 'Good history, one owner from new', '车况记录良好，新车起仅一任车主', 'ريكود باءيق، ساتو توان سجق بارو'],
   'มีวารันตีจากศูนย์บริการตั้งแต่ออกป้ายแดง': ['Ada waranti pusat servis sejak kereta baharu', 'Service-centre warranty from when it was new', '自新车起享有服务中心保修', 'اد جامينن ڤوست سرۏيس سجق كريتا بارو'],
@@ -185,6 +187,18 @@ const WORDS = {
   'สวัสดี สนใจ {x} สี{c} มีคันไหนแนะนำบ้าง': ['Salam, saya mencari {x}, warna {c}. Ada cadangan?', 'Hello, I am looking for: {x}, {c}. What do you recommend?', '您好，我想找{c}{x}，有推荐的吗？', 'السلام عليكم، ساي چاري {x} ورنا {c}. اد چادڠن؟'],
   'สวัสดี สนใจ {x} สี{c} งบไม่เกิน {n} บาท มีคันไหนแนะนำบ้าง': ['Salam, saya mencari {x}, warna {c}, bajet hingga {n} baht. Ada cadangan?', 'Hello, I am looking for: {x}, {c}, up to {n} baht. What do you recommend?', '您好，我想找{c}{x}，预算 {n} 泰铢以内，有推荐的吗？', 'السلام عليكم، ساي چاري {x} ورنا {c}، بجيت تيدق لبيه {n} باهت. اد چادڠن؟'],
   'ส่งข้อความนี้ทาง Messenger': ['Hantar mesej ini di Messenger', 'Send this on Messenger', '通过 Messenger 发送', 'هنتر ڤسنن اين د Messenger'],
+
+  // หน้าแรก
+  'เลือกตามงบ': ['Pilih ikut bajet', 'Shop by budget', '按预算选车', 'ڤيليه ايكوت بجيت'],
+  'ไม่เกิน {n} บาท': ['Hingga {n} baht', 'Up to {n} baht', '{n} 泰铢以内', 'هيڠݢ {n} باهت'],
+  'ทุกราคา': ['Semua harga', 'All prices', '所有价格', 'سموا هرݢ'],
+  'ราคา': ['Harga', 'Price', '价格', 'هرݢ'],
+  'รถแนะนำ': ['Kereta pilihan', 'Featured cars', '推荐车辆', 'كريتا ڤيليهن'],
+  'ไม่มีรถตรงเงื่อนไขนี้ ลองเพิ่มงบหรือเลือกแบบอื่น': ['Tiada kereta yang sepadan. Cuba naikkan bajet atau pilih jenis lain.', 'No cars match. Try a higher budget or another type.', '没有符合条件的车辆，请提高预算或选择其他车型。', 'تياد كريتا يڠ سڤادن. چوبا نايقكن بجيت اتاو ڤيليه جنيس لاين.'],
+  'คิดจากรายได้': ['Ikut pendapatan', 'From your income', '按收入计算', 'ايكوت ڤنداڤتن'],
+  'คิดจากราคารถ': ['Ikut harga kereta', 'From the car price', '按车价计算', 'ايكوت هرݢ كريتا'],
+  'ชัยโรจน์': ['Chairoj', 'Chairoj', 'Chairoj', 'Chairoj'],
+  'ยูสคาร์': ['UseCar', 'UseCar', 'UseCar', 'UseCar'],
 
   // ค่างวดและวงเงินกู้
   'คำนวณไฟแนนซ์': ['Kira pinjaman', 'Finance calculator', '贷款计算', 'كيرا ڤينجمن'],
