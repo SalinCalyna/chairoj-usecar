@@ -172,7 +172,9 @@ const WORDS = {
   // บอกรถที่กำลังมองหา
   'บอกรถที่คุณกำลังมองหา': ['Beritahu kereta yang anda cari', 'Tell us what you are looking for', '告诉我们您想找的车', 'بريتاهو كريتا يڠ اندا چاري'],
   'เลือกแบบรถ สี และงบ แล้วส่งข้อความหาร้านได้ทันที': ['Pilih jenis, warna dan bajet, kemudian hantar mesej kepada kedai.', 'Choose a type, colour and budget, then message us directly.', '选择车型、颜色和预算，直接给门店发消息。', 'ڤيليه جنيس، ورنا دان بجيت، لالو هنتر ڤسنن كڤد كداي.'],
-  'เจ้าของร้านชัยโรจน์ ยูสคาร์ ใส่สูทสีกรมท่า': ['Pemilik Chairoj UseCar memakai sut biru tua', 'The owner of Chairoj UseCar in a navy suit', 'Chairoj UseCar 店主，身穿藏青色西装', 'توان كداي Chairoj UseCar'],
+  'บังอานัส เจ้าของร้านชัยโรจน์ ยูสคาร์ ใส่สูทสีกรมท่า': ['Bang Anas, pemilik Chairoj UseCar, memakai sut biru tua', 'Bang Anas, owner of Chairoj UseCar, in a navy suit', 'Chairoj UseCar 店主 Bang Anas，身穿藏青色西装', 'باڠ انس، توان كداي Chairoj UseCar، مماكاي سوت بيرو توا'],
+  'บังอานัส': ['Bang Anas', 'Bang Anas', 'Bang Anas', 'باڠ انس'],
+  'เจ้าของร้าน': ['Pemilik kedai', 'Owner', '店主', 'توان كداي'],
   'รถเก๋ง': ['Sedan', 'Sedan', '轿车', 'سيدان'],
   'แฮทช์แบ็ก': ['Hatchback', 'Hatchback', '掀背车', 'هاچبيك'],
   'รถเล็ก': ['Kereta kecil', 'Small car', '小型车', 'كريتا كچيل'],
