@@ -172,7 +172,7 @@ const WORDS = {
   // บอกรถที่กำลังมองหา
   'บอกรถที่คุณกำลังมองหา': ['Beritahu kereta yang anda cari', 'Tell us what you are looking for', '告诉我们您想找的车', 'بريتاهو كريتا يڠ اندا چاري'],
   'เลือกแบบรถ สี และงบ แล้วส่งข้อความหาร้านได้ทันที': ['Pilih jenis, warna dan bajet, kemudian hantar mesej kepada kedai.', 'Choose a type, colour and budget, then message us directly.', '选择车型、颜色和预算，直接给门店发消息。', 'ڤيليه جنيس، ورنا دان بجيت، لالو هنتر ڤسنن كڤد كداي.'],
-  'บังอานัส เจ้าของร้านชัยโรจน์ ยูสคาร์ ทางซ้าย ยืนคู่กับผู้หญิงในสูทสีเดียวกัน': ['Bang Anas, pemilik Chairoj UseCar, di sebelah kiri bersama seorang wanita bersut warna sama', 'Bang Anas, owner of Chairoj UseCar, on the left, with a woman in a matching suit', 'Chairoj UseCar 店主 Bang Anas（左）与一位身穿同色西装的女士', 'باڠ انس، توان كداي Chairoj UseCar، د سبله كيري برسام سأورڠ وانيتا برسوت ورنا سام'],
+  'บังอานัส เจ้าของร้านชัยโรจน์ ยูสคาร์ ทางซ้าย และคุณซันม่า ทางขวา': ['Bang Anas, pemilik Chairoj UseCar, di kiri dan Khun Sanma di kanan', 'Bang Anas, owner of Chairoj UseCar, on the left and Khun Sanma on the right', 'Chairoj UseCar 店主 Bang Anas（左）和 Sanma（右）', 'باڠ انس، توان كداي Chairoj UseCar، د كيري دان Khun Sanma د كانن'],
   'บังอานัส': ['Bang Anas', 'Bang Anas', 'Bang Anas', 'باڠ انس'],
   'เจ้าของร้าน': ['Pemilik kedai', 'Owner', '店主', 'توان كداي'],
   'รถเก๋ง': ['Sedan', 'Sedan', '轿车', 'سيدان'],
