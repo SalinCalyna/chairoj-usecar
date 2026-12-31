@@ -42,6 +42,9 @@ const WORDS = {
   'รับเทิร์นรถยนต์': ['Tukar beli (trade-in)', 'Trade-ins welcome', '旧车抵价换购', 'تريما كريتا لام (trade-in)'],
   'แลกเปลี่ยนรถยนต์': ['Pertukaran kereta', 'Car exchange', '车辆置换', 'توكر كريتا'],
   'จัดไฟแนนซ์': ['Urusan pembiayaan', 'Car financing', '办理车贷', 'اوروسن ڤمبياياءن'],
+  'เช็กสภาพรถทั่วไป': ['Semakan am keadaan kereta', 'General car checks', '常规车况检查', 'سمقن عام كأداءن كريتا'],
+  'ที่ร้านรับเช็กสภาพรถทั่วไปด้วย': ['Kedai kami juga menerima semakan am keadaan kereta', 'We also do general car checks', '本店也提供常规车况检查', 'كداي كامي جوݢ منريما سمقن عام كأداءن كريتا'],
+  'สอบถามเรื่องเช็กสภาพรถ': ['Tanya tentang semakan kereta', 'Ask about a car check', '咨询车况检查', 'تاڽ تنتڠ سمقن كريتا'],
   'สวัสดี ขอสอบถามเรื่อง{x}': ['Salam, saya ingin bertanya tentang: {x}', 'Hello, I would like to ask about: {x}', '您好，我想咨询：{x}', 'السلام عليكم، ساي هندق برتاڽ تنتڠ: {x}'],
 
   // โปรโมชั่น
@@ -192,6 +195,12 @@ const WORDS = {
   'ส่งข้อความนี้ทาง Messenger': ['Hantar mesej ini di Messenger', 'Send this on Messenger', '通过 Messenger 发送', 'هنتر ڤسنن اين د Messenger'],
 
   // หน้าแรก
+  'ขอบคุณลูกค้าของเรา': ['Terima kasih kepada pelanggan kami', 'Thank you to our customers', '感谢我们的客户', 'تريما كاسيه كڤد ڤلڠݢن كامي'],
+  'ส่งมอบรถถึงบ้าน': ['Dihantar ke rumah', 'Delivered to your home', '送车上门', 'دهنتر كرومه'],
+  'ปิดการขายเงินสด': ['Jualan tunai', 'Cash sale', '现金成交', 'جوالن توناي'],
+  'ขอบคุณลูกค้า': ['Terima kasih', 'Thank you', '感谢客户', 'تريما كاسيه'],
+  'จองเงินสด': ['Tempahan tunai', 'Cash booking', '现金预订', 'تمڤهن توناي'],
+  'อ่านรีวิวบน Facebook': ['Baca ulasan di Facebook', 'Read reviews on Facebook', '在 Facebook 查看评价', 'باچ اولسن د Facebook'],
   'เลือกตามงบ': ['Pilih ikut bajet', 'Shop by budget', '按预算选车', 'ڤيليه ايكوت بجيت'],
   'ไม่เกิน {n} บาท': ['Hingga {n} baht', 'Up to {n} baht', '{n} 泰铢以内', 'هيڠݢ {n} باهت'],
   'ทุกราคา': ['Semua harga', 'All prices', '所有价格', 'سموا هرݢ'],
@@ -199,8 +208,6 @@ const WORDS = {
   'ไม่มีรถตรงเงื่อนไขนี้ ลองเพิ่มงบหรือเลือกแบบอื่น': ['Tiada kereta yang sepadan. Cuba naikkan bajet atau pilih jenis lain.', 'No cars match. Try a higher budget or another type.', '没有符合条件的车辆，请提高预算或选择其他车型。', 'تياد كريتا يڠ سڤادن. چوبا نايقكن بجيت اتاو ڤيليه جنيس لاين.'],
   'คิดจากรายได้': ['Ikut pendapatan', 'From your income', '按收入计算', 'ايكوت ڤنداڤتن'],
   'คิดจากราคารถ': ['Ikut harga kereta', 'From the car price', '按车价计算', 'ايكوت هرݢ كريتا'],
-  'ชัยโรจน์': ['Chairoj', 'Chairoj', 'Chairoj', 'Chairoj'],
-  'ยูสคาร์': ['UseCar', 'UseCar', 'UseCar', 'UseCar'],
 
   // ค่างวดและวงเงินกู้
   'คำนวณไฟแนนซ์': ['Kira pinjaman', 'Finance calculator', '贷款计算', 'كيرا ڤينجمن'],

@@ -18,7 +18,6 @@
 <link rel="alternate" hreflang="zh-Hans" href="https://salincalyna.github.io/chairoj-usecar/?lang=zh-Hans">
 <link rel="alternate" hreflang="ms-Arab" href="https://salincalyna.github.io/chairoj-usecar/?lang=ms-Arab">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/kanit-thai-700-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/anuphan-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -49,13 +48,13 @@
 
 <main id="home">
 <div class="hero" id="main">
-  <img src="shop.jpg" width="954" height="634" alt="เจ้าของร้านยืนหน้าเต็นท์รถชัยโรจน์ ยูสคาร์ หลังคาสีเหลืองดำ มีรถจอดเรียงอยู่ด้านหลัง" fetchpriority="high">
+  <img src="shop-large.jpg" width="1908" height="1268" alt="เจ้าของร้านยืนหน้าเต็นท์รถชัยโรจน์ ยูสคาร์ หลังคาสีเหลืองดำ มีรถจอดเรียงอยู่ด้านหลัง" fetchpriority="high">
   <div class="say">
-    <h1><span>ชัยโรจน์</span> <span>ยูสคาร์</span></h1>
+    <h1>ชัยโรจน์ ยูสคาร์</h1>
     <p>รับซื้อ ขาย แลกเปลี่ยนรถยนต์มือสอง<br>ต.เกาะแต้ว อ.เมือง จ.สงขลา</p>
     <div class="acts">
-      <a class="btn dark" href="#cars">เลือกดูรถ</a>
-      <a class="btn" data-phone hidden></a>
+      <a class="btn" href="#cars">เลือกดูรถ</a>
+      <a class="btn light" data-phone hidden></a>
     </div>
     <a class="reviews" id="reviews" href="https://www.facebook.com/ChairojUseCar/reviews" target="_blank" rel="noopener" hidden></a>
   </div>
@@ -87,8 +86,8 @@
       <p id="promo-extra"></p>
       <p id="promo-terms"></p>
       <div class="acts">
-        <a class="btn yellow" id="promo-cars" href="#cars">ดูรถที่ร่วมรายการ</a>
-        <a class="btn" id="promo-ask" target="_blank" rel="noopener">สอบถามโปรโมชั่น</a>
+        <a class="btn" id="promo-cars" href="#cars">ดูรถที่ร่วมรายการ</a>
+        <a class="btn light" id="promo-ask" target="_blank" rel="noopener">สอบถามโปรโมชั่น</a>
       </div>
     </div>
   </div>
@@ -133,7 +132,7 @@
         <div><dt>งบซื้อรถรวมเงินดาวน์</dt><dd id="can-buy"></dd></div>
       </dl>
       <div id="fits"></div>
-      <a class="btn yellow" id="borrow-ask" target="_blank" rel="noopener">ปรึกษาไฟแนนซ์กับร้าน</a>
+      <a class="btn" id="borrow-ask" target="_blank" rel="noopener">ปรึกษาไฟแนนซ์กับร้าน</a>
       <p class="note">ตัวเลขนี้เป็นการประมาณ ไม่ใช่ผลอนุมัติหรือข้อเสนอของร้าน คิดจากรายได้ หนี้เดิม และสัดส่วนที่คุณตั้งเอง อาชีพไม่ได้เปลี่ยนตัวเลข แต่มีผลกับเอกสารที่ต้องใช้ ยังไม่รวม VAT และค่าธรรมเนียม</p>
     </div>
   </div>
@@ -218,6 +217,13 @@
   </div>
 </section>
 
+<section class="thanks" id="thanks" hidden>
+  <div class="wrap">
+    <h2>ขอบคุณลูกค้าของเรา</h2>
+    <ul id="thanks-list"></ul>
+  </div>
+</section>
+
 <section class="videos" id="videos" hidden>
   <div class="wrap">
     <h2>วิดีโอจากร้าน</h2>
@@ -240,6 +246,10 @@
         <li data-x="48.4" data-y="79.4"><h3>ใต้ท้องรถ</h3><p>มองหาสนิม รอยครูดหนัก และคราบโคลนตามซอก ซึ่งอาจบอกว่าเคยลุยน้ำ</p></li>
         <li data-x="12.9" data-y="39.7"><h3>ท้ายรถ</h3><p>ยกพื้นดูหลุมยางอะไหล่ ถ้ามีรอยเชื่อม รอยยับ หรือสนิม ให้ถามก่อน</p></li>
       </ol>
+    </div>
+    <div class="checkup">
+      <p>ที่ร้านรับเช็กสภาพรถทั่วไปด้วย</p>
+      <a class="btn" id="check-ask" target="_blank" rel="noopener">สอบถามเรื่องเช็กสภาพรถ</a>
     </div>
   </div>
 </section>

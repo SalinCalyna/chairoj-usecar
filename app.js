@@ -80,6 +80,7 @@ const ICONS = [
   'M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5',
   'M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4',
   'M5 3h10l4 4v14H5zM9 15l6-6M9.5 9.5h.01M14.5 14.5h.01',
+  'M9 4H5v17h14V4h-4M9 2.5h6v3H9zM8.5 13.5l2.5 2.5 4.5-5',
 ];
 for (const [i, x] of SERVICES.entries()) {
   const li = el('li'), a = el('a');
@@ -90,6 +91,8 @@ for (const [i, x] of SERVICES.entries()) {
   li.append(a);
   $('services').append(li);
 }
+
+chat($('check-ask'), 'สวัสดี ขอสอบถามเรื่อง{x}', { x:'เช็กสภาพรถทั่วไป' });
 
 /* โปรโมชั่น */
 if (PROMO.show) {
@@ -226,6 +229,20 @@ for (const x of ['borrow', 'loan']) {
   });
 }
 if (location.hash === '#loan') tab('loan');
+
+/* ภาพลูกค้ารับรถ */
+for (const v of THANKS) {
+  const li = el('li', '', v.side === 'left' ? 'l' : ''), im = Object.assign(el('img'), { src:v.photo, width:900, height:900, loading:'lazy' });
+  keep(im, 'alt', v.label);
+  li.append(im, el('span', v.label));
+  $('thanks-list').append(li);
+}
+if (THANKS.length) {
+  const li = el('li', '', 'more-reviews');
+  li.append(el('p', SHOP.reviews), link('อ่านรีวิวบน Facebook', 'https://www.facebook.com/ChairojUseCar/reviews', 'btn'));
+  $('thanks-list').append(li);
+  $('thanks').hidden = false;
+}
 
 /* วิดีโอจาก Facebook */
 VIDEOS.forEach((v, i) => {
@@ -566,3 +583,9 @@ try { saved = saved || localStorage.getItem('lang'); } catch {}
 addEventListener('hashchange', route);
 route();
 setLang(saved);
+
+/* หัวเว็บโปร่งใสบนรูปหน้าปก เลื่อนลงแล้วเป็นพื้นขาว */
+const over = () => document.body.classList.toggle('over', !$('home').hidden && scrollY < 40);
+addEventListener('scroll', over, { passive:true });
+new MutationObserver(over).observe($('home'), { attributes:true, attributeFilter:['hidden'] });
+over();

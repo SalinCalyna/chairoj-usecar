@@ -19,7 +19,7 @@ const SHOP = {
 };
 
 // บริการของร้าน
-const SERVICES = ['รับซื้อรถมือสอง', 'รับเทิร์นรถยนต์', 'แลกเปลี่ยนรถยนต์', 'จัดไฟแนนซ์'];
+const SERVICES = ['รับซื้อรถมือสอง', 'รับเทิร์นรถยนต์', 'แลกเปลี่ยนรถยนต์', 'จัดไฟแนนซ์', 'เช็กสภาพรถทั่วไป'];
 
 // โปรโมชั่น หมดโปรแล้วเปลี่ยน show เป็น false
 const PROMO = {
@@ -35,6 +35,10 @@ const PROMO = {
 
 // วิดีโอจาก Facebook ใส่ลิงก์เพิ่มได้ ใส่ title เป็นชื่อคลิปได้
 // ลิงก์เต็มแบบ https://www.facebook.com/reel/ตัวเลข จะเล่นในหน้าเว็บได้เลย ลิงก์แบบ /share/ จะเป็นปุ่มเปิดไป Facebook
+// ภาพลูกค้ารับรถ ลงเฉพาะรูปที่ลูกค้าอนุญาตแล้ว ถ้าว่างไว้ ส่วนนี้จะไม่แสดง
+const THANKS = [
+];
+
 const VIDEOS = [
   { url: 'https://www.facebook.com/share/r/19uJA2VyRn/', title: '' },
   { url: 'https://www.facebook.com/share/r/1ARWEHMAgD/', title: '' },
