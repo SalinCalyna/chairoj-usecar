@@ -1,18 +1,5 @@
-# เว็บไซต์ ชัยโรจน์ ยูสคาร์
+# ย้ายแล้ว
 
-https://salincalyna.github.io/chairoj-usecar/
+เว็บและโค้ดอยู่ที่ https://github.com/chairojusecar/chairojusecar.github.io
 
-- แก้เบอร์โทร ไลน์ ที่อยู่ และรายการรถ และโปรโมชั่นได้ที่ `shop.js` ไฟล์เดียว
-- แผนที่ใช้ช่อง `location` ของ `shop.js` ใส่พิกัดจะแม่นกว่าใส่ที่อยู่
-- รูปรถให้อัปโหลดไว้ในโฟลเดอร์ `cars/`
-- วิดีโอเพิ่มได้ที่ `VIDEOS` ใน `shop.js`
-- ฟอนต์ Anuphan Kanit และ Noto Sans Arabic ใช้สัญญาอนุญาต SIL Open Font License
-- รถแต่ละคันมีลิงก์ของตัวเอง เช่น `#car-yaris-2015` ส่งให้ลูกค้าได้
-
-## ภาษา
-
-เว็บมี 5 ภาษา คำแปลอยู่ใน `lang.js` ลิงก์ตรงของแต่ละภาษาใช้ `?lang=ms` `?lang=en` `?lang=zh-Hans` `?lang=ms-Arab` ข้อความใหม่ที่ยังไม่มีคำแปลจะแสดงเป็นภาษาไทย
-
-## ให้ Google ค้นเจอ
-
-หน้ารถใน `car/` และ `sitemap.xml` สร้างจาก `shop.js` หลังเพิ่มหรือแก้รถให้รัน `node tools/pages.js` แล้วอัปโหลดไฟล์ที่เปลี่ยน
+ที่นี่เหลือไว้เพื่อพาลิงก์เดิมไป https://chairojusecar.github.io/
